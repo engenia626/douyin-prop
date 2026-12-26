@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#000000" id="themeColorMeta" />
   <title>今天见 - 抖音拍摄道具 (V1-V4)</title>
   <style>
     :root {
@@ -38,12 +42,19 @@
     }
 
     html, body {
+      margin: 0;
+      padding: 0;
       width: 100%;
       height: 100%;
+      min-height: 100dvh;
       overflow: hidden;
       font-family: var(--font-sans);
       background: var(--studio-bg);
       color: var(--studio-ink);
+    }
+    body.clean-mode,
+    html:has(body.clean-mode) {
+      background: #000000;
     }
 
     .ui-noselect {
@@ -163,6 +174,9 @@
 
     /* Real Mobile Viewport (< 860px) */
     @media (max-width: 860px) {
+      html, body {
+        background: #000000;
+      }
       .stage {
         padding: 0;
         gap: 0;
@@ -339,6 +353,18 @@
       background: currentColor;
       border-radius: 0 2px 2px 0;
       opacity: 0.65;
+    }
+
+    /* Invisible corner hotspot to reopen Director Panel when status bar is hidden */
+    .corner-reopen-hotspot {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 88px;
+      height: calc(44px + var(--safe-top));
+      z-index: 82;
+      pointer-events: auto;
+      background: transparent;
     }
 
     /* Hide scrollbars inside phone views */
@@ -870,7 +896,7 @@
     }
 
     /* =========================================================
-       V2 — 2A 作品后台数据 (镜44) & 2B 评论区 (镜45)
+       V2 — 2A 作品后台数据 (镜44) & 2B 评论区 (镜45) & 2C 6格作品
     ========================================================= */
     .v2-sub {
       position: absolute;
@@ -879,6 +905,100 @@
       flex-direction: column;
     }
     .v2-sub.active { display: flex; }
+    .phone-screen.no-sim-bar .v2a-header,
+    .phone-screen.no-sim-bar .v2c-header {
+      margin-top: 0;
+      padding-top: var(--safe-top);
+      height: calc(44px + var(--safe-top));
+    }
+    .phone-screen.no-sim-bar .v1-hero-bar {
+      top: calc(12px + var(--safe-top));
+    }
+    .phone-screen.no-sim-bar .v3-top-nav {
+      top: calc(8px + var(--safe-top));
+    }
+    .phone-screen.no-sim-bar .v3-mute-chip {
+      top: calc(54px + var(--safe-top));
+    }
+    /* V2C 6-grid Works Switch View */
+    .v2c-wrap {
+      background: #FFFFFF;
+    }
+    .v2c-header {
+      margin-top: calc(44px + var(--safe-top));
+      height: 44px;
+      padding: 0 12px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 0.5px solid #EAECEF;
+      flex-shrink: 0;
+    }
+    .v2c-header-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dy-ink);
+    }
+    .v2c-scroll {
+      flex: 1;
+      background: #FFFFFF;
+      padding-bottom: calc(56px + var(--safe-bottom));
+    }
+    .v2c-mini-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      height: 40px;
+      border-bottom: 0.5px solid #ECECEF;
+      font-size: 14px;
+      color: #777983;
+    }
+    .v2c-mini-tabs span.active {
+      color: var(--dy-ink);
+      font-weight: 700;
+      position: relative;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+    }
+    .v2c-mini-tabs span.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--dy-ink);
+    }
+    .v2c-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: #FFFFFF;
+      padding-top: 2px;
+    }
+    .v2c-badge-new {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 1.5px 5px;
+      border-radius: 3px;
+      background: var(--dy-pink);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .seg-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4px;
+      background: #F0F0EC;
+      padding: 3px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+    }
 
     /* 2A Analytics */
     .v2a-wrap {
@@ -1897,6 +2017,8 @@
               </div>
             </div>
           </div>
+          <!-- Invisible hotspot so triple-tap still works when status bar is hidden -->
+          <div class="corner-reopen-hotspot" id="cornerReopenTap" title="连点3次唤出导演台"></div>
 
           <!-- ==================== V1: 抖音个人主页 (镜29) ==================== -->
           <section class="version-view active" id="view-v1">
@@ -2034,7 +2156,7 @@
             </nav>
           </section>
 
-          <!-- ==================== V2: 作品数据(2A) & 爷爷视频评论区(2B) ==================== -->
+          <!-- ==================== V2: 作品数据(2A) & 爷爷视频评论区(2B) & 6格作品(2C) ==================== -->
           <section class="version-view" id="view-v2">
             <!-- Sub-view 2A: Analytics -->
             <div class="v2-sub v2a-wrap active" id="v2SubA">
@@ -2043,7 +2165,9 @@
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
                 </button>
                 <span class="v2a-header-title">作品数据</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="#161823"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+                <button style="background:none;border:none;color:#161823;cursor:pointer;display:flex;" onclick="setV2Sub('2c')" title="查看6格作品">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#161823"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+                </button>
               </div>
               <div class="v2a-scroll scroll-hide">
                 <div class="v2a-card">
@@ -2123,6 +2247,42 @@
                   </div>
                 </div>
               </div>
+            </div>
+
+            <!-- Sub-view 2C: V2 6-grid Works (妆教×2、vlog×1、瑜伽×1、最新爷爷赶狗×1、美照×1) -->
+            <div class="v2-sub v2c-wrap" id="v2SubC">
+              <div class="v2c-header">
+                <button style="background:none;border:none;color:#161823;cursor:pointer;display:flex;align-items:center;gap:2px;font-size:12.5px;font-weight:600;" onclick="setV2Sub('2a')">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                  数据
+                </button>
+                <span class="v2c-header-title">今天见 · 作品</span>
+                <button style="background:none;border:none;color:#8A8B94;cursor:pointer;font-size:12px;" onclick="switchVersion('v1')">主页</button>
+              </div>
+              <div class="v2c-scroll scroll-hide">
+                <div class="v2c-mini-tabs">
+                  <span class="active">作品 6</span>
+                  <span>日常</span>
+                  <span>推荐</span>
+                  <span>收藏</span>
+                  <span>喜欢</span>
+                </div>
+                <div class="v2c-grid" id="v2WorksGrid"></div>
+              </div>
+              <nav class="dy-bottom-nav">
+                <div class="dy-nav-item" onclick="switchVersion('v3')">首页</div>
+                <div class="dy-nav-item">朋友</div>
+                <div class="dy-nav-item">
+                  <div class="dy-plus-light">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>
+                  </div>
+                </div>
+                <div class="dy-nav-item">
+                  <span>消息</span>
+                  <span class="dy-nav-badge tabular" id="v2cMsgBadge">99+</span>
+                </div>
+                <div class="dy-nav-item active" onclick="switchVersion('v1')">我</div>
+              </nav>
             </div>
           </section>
 
@@ -2211,6 +2371,7 @@
             </div>
           </section>
 
+          <!-- ==================== V3: 他人视角推荐流 (镜55, 消息2) ==================== -->
           <div class="phone-toast" id="phoneToast"></div>
         </div>
       </div>
@@ -2282,69 +2443,89 @@
     const AVATAR_COLORS = ["#7F9485", "#9B8A79", "#7C8FA0", "#B0857C", "#8E8AA3", "#739391", "#A8906D", "#8A7B8F"];
 
     /* =========================================================
-       IndexedDB (JintianjianDouyinPropDB) for Videos & Images
+       IndexedDB (JintianjianDouyinPropDB) with Safe Sandbox Fallback
     ========================================================= */
     const DB_NAME = "JintianjianDouyinPropDB";
     const DB_STORE = "media";
     let idb = null;
     const objUrls = {}; // key -> objectURL
+    const mediaMeta = {}; // key -> { name, size, posterDataUrl }
 
     function openDB() {
       if (idb) return Promise.resolve(idb);
       return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(DB_STORE)) {
-            db.createObjectStore(DB_STORE, { keyPath: "key" });
-          }
-        };
-        req.onsuccess = (e) => { idb = e.target.result; resolve(idb); };
-        req.onerror = (e) => reject(e.target.error);
+        try {
+          if (typeof indexedDB === "undefined") return reject(new Error("IndexedDB unavailable"));
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(DB_STORE)) {
+              db.createObjectStore(DB_STORE, { keyPath: "key" });
+            }
+          };
+          req.onsuccess = (e) => { idb = e.target.result; resolve(idb); };
+          req.onerror = (e) => reject(e.target.error);
+        } catch (err) {
+          reject(err);
+        }
       });
     }
 
     async function mediaPut(key, record) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, "readwrite");
-        tx.objectStore(DB_STORE).put({ key, ...record });
-        tx.oncomplete = () => resolve();
-        tx.onerror = (e) => reject(e.target.error);
-      });
+      try {
+        const db = await openDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(DB_STORE, "readwrite");
+          tx.objectStore(DB_STORE).put({ key, ...record });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (_) {
+        return false;
+      }
     }
 
     async function mediaDel(key) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, "readwrite");
-        tx.objectStore(DB_STORE).delete(key);
-        tx.oncomplete = () => resolve();
-        tx.onerror = (e) => reject(e.target.error);
-      });
+      try {
+        const db = await openDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(DB_STORE, "readwrite");
+          tx.objectStore(DB_STORE).delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (_) {
+        return false;
+      }
     }
 
     async function mediaGetAll() {
-      const db = await openDB();
-      return new Promise((resolve) => {
-        const tx = db.transaction(DB_STORE, "readonly");
-        const req = tx.objectStore(DB_STORE).getAll();
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = () => resolve([]);
-      });
+      try {
+        const db = await openDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(DB_STORE, "readonly");
+          const req = tx.objectStore(DB_STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        });
+      } catch (_) {
+        return [];
+      }
     }
 
     async function mediaClearAll() {
-      const db = await openDB();
-      return new Promise((resolve) => {
-        const tx = db.transaction(DB_STORE, "readwrite");
-        tx.objectStore(DB_STORE).clear();
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => resolve();
-      });
+      try {
+        const db = await openDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(DB_STORE, "readwrite");
+          tx.objectStore(DB_STORE).clear();
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (_) {
+        return false;
+      }
     }
-
-    const mediaMeta = {}; // key -> { name, size, posterDataUrl }
 
     async function hydrateMedia() {
       try {
@@ -2354,39 +2535,41 @@
           if (rec.blob) objUrls[rec.key] = URL.createObjectURL(rec.blob);
           mediaMeta[rec.key] = { name: rec.name || "", size: rec.size || 0, posterDataUrl: rec.posterDataUrl || "" };
         });
-      } catch (e) {
-        console.warn("IndexedDB hydrate skipped", e);
-      }
+      } catch (_) {}
     }
 
     function extractFirstFrame(file) {
       return new Promise((resolve) => {
-        const url = URL.createObjectURL(file);
-        const v = document.createElement("video");
-        v.muted = true;
-        v.playsInline = true;
-        v.preload = "auto";
-        v.src = url;
-        const done = (dataUrl) => {
-          URL.revokeObjectURL(url);
-          resolve(dataUrl);
-        };
-        v.onloadeddata = () => {
-          v.currentTime = Math.min(0.15, (v.duration || 1) * 0.05);
-        };
-        v.onseeked = () => {
-          try {
-            const c = document.createElement("canvas");
-            const scale = Math.min(1, 540 / (v.videoWidth || 540));
-            c.width = Math.round((v.videoWidth || 540) * scale);
-            c.height = Math.round((v.videoHeight || 960) * scale);
-            c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
-            done(c.toDataURL("image/jpeg", 0.8));
-          } catch (err) {
-            done("");
-          }
-        };
-        v.onerror = () => done("");
+        try {
+          const url = URL.createObjectURL(file);
+          const v = document.createElement("video");
+          v.muted = true;
+          v.playsInline = true;
+          v.preload = "auto";
+          v.src = url;
+          const done = (dataUrl) => {
+            try { URL.revokeObjectURL(url); } catch (_) {}
+            resolve(dataUrl);
+          };
+          v.onloadeddata = () => {
+            v.currentTime = Math.min(0.15, (v.duration || 1) * 0.05);
+          };
+          v.onseeked = () => {
+            try {
+              const c = document.createElement("canvas");
+              const scale = Math.min(1, 540 / (v.videoWidth || 540));
+              c.width = Math.round((v.videoWidth || 540) * scale);
+              c.height = Math.round((v.videoHeight || 960) * scale);
+              c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+              done(c.toDataURL("image/jpeg", 0.8));
+            } catch (_) {
+              done("");
+            }
+          };
+          v.onerror = () => done("");
+        } catch (_) {
+          resolve("");
+        }
       });
     }
 
@@ -2400,7 +2583,7 @@
       mediaMeta[key] = { name: file.name, size: file.size, posterDataUrl };
       renderActiveVersion();
       renderDirector();
-      phoneToast("视频已保存至本地");
+      phoneToast("视频已加载");
     }
 
     async function saveLocalImage(key, file) {
@@ -2459,13 +2642,15 @@
         draftCount: "2",
         msgBadge: "99+",
         friendBadge: "",
+        heroUrl: "",
+        avatarUrl: "",
         works: [
-          { id: "w_draft", isDraft: true, pinned: false, title: "草稿箱", views: "", coverKey: "v1_w_draft", defaultArt: "draft" },
-          { id: "w_1", isDraft: false, pinned: true, title: "全职自媒体博主的一天", views: "6.2万", coverKey: "v1_w_1", defaultArt: "vlogDay" },
-          { id: "w_2", isDraft: false, pinned: false, title: "10分钟早八伪素颜妆教", views: "1.1万", coverKey: "v1_w_2", defaultArt: "makeup" },
-          { id: "w_3", isDraft: false, pinned: false, title: "居家瑜伽拉伸｜晚饭前动一动", views: "1.4万", coverKey: "v1_w_3", defaultArt: "yoga" },
-          { id: "w_4", isDraft: false, pinned: false, title: "独居第412天，凌晨两点还在改最后一版脚本", views: "1.8万", coverKey: "v1_w_4", defaultArt: "lateNight" },
-          { id: "w_5", isDraft: false, pinned: false, title: "成都雨天咖啡馆剪片｜甲方的第5版修改意见", views: "8,420", coverKey: "v1_w_5", defaultArt: "cafe" }
+          { id: "w_draft", isDraft: true, pinned: false, title: "草稿箱", views: "", coverKey: "v1_w_draft", coverUrl: "", defaultArt: "draft" },
+          { id: "w_1", isDraft: false, pinned: true, title: "全职自媒体博主的一天 vlog", views: "6.2万", coverKey: "v1_w_1", coverUrl: "", defaultArt: "vlogDay" },
+          { id: "w_2", isDraft: false, pinned: false, title: "10分钟早八伪素颜妆教", views: "1.8万", coverKey: "v1_w_2", coverUrl: "", defaultArt: "makeup" },
+          { id: "w_3", isDraft: false, pinned: false, title: "秋冬清透感底妆｜不卡粉小技巧", views: "1.5万", coverKey: "v1_w_3", coverUrl: "", defaultArt: "makeup" },
+          { id: "w_4", isDraft: false, pinned: false, title: "居家瑜伽拉伸｜晚饭前动一动", views: "1.4万", coverKey: "v1_w_4", coverUrl: "", defaultArt: "yoga" },
+          { id: "w_5", isDraft: false, pinned: false, title: "周末随手拍｜阳光很好的一天", views: "9,620", coverKey: "v1_w_5", coverUrl: "", defaultArt: "cafe" }
         ]
       },
       v2: {
@@ -2493,7 +2678,7 @@
           { label: "搜索", pct: 6 },
           { label: "个人主页", pct: 4 }
         ],
-        videoUrl: "", // relative path from config.json if deployed
+        videoUrl: "",
         drawerHeight: 68,
         showBackDataBtn: true,
         muted: true,
@@ -2566,7 +2751,7 @@
       v4: {
         totalCount: 2841,
         sortLabel: "热度",
-        exposedPct: 30, // top exposed video height % (15 - 50)
+        exposedPct: 30,
         hideStatusBar: false,
         hideCornerBadge: false,
         muted: true,
@@ -2596,29 +2781,31 @@
     };
 
     let state = structuredClone(DEFAULT_STATE);
-    let currentVersion = "v1"; // 'v1'|'v2'|'v3'|'v4'
-    let currentDirTab = "v1";  // 'v1'|'v2'|'v3'|'v4'|'export'
+    let currentVersion = "v1";
+    let currentDirTab = "v1";
     let surgeTimer = null;
     let surgeRunning = false;
-    let surgeVisibleComments = null; // null = show all state.v4.comments
+    let surgeVisibleComments = null;
     let surgeDisplayCount = null;
 
     /* =========================================================
        Initialization & URL Parameter Routing
     ========================================================= */
     async function init() {
-      // Load optional config.json if deployed on GitHub Pages
+      // Safe fetch for optional config.json when deployed on GitHub Pages
       try {
-        const res = await fetch("./config.json", { cache: "no-store" });
-        if (res.ok) {
-          const cfg = await res.json();
-          if (cfg && cfg.v1 && cfg.v2 && cfg.v3 && cfg.v4) {
-            state = mergeDeep(structuredClone(DEFAULT_STATE), cfg);
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          const res = await fetch("./config.json", { cache: "no-store" });
+          if (res.ok) {
+            const cfg = await res.json();
+            if (cfg && cfg.v1 && cfg.v2 && cfg.v3 && cfg.v4) {
+              state = mergeDeep(structuredClone(DEFAULT_STATE), cfg);
+            }
           }
         }
       } catch (_) {}
 
-      // Load localStorage edits
+      // Safe load localStorage edits
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -2630,16 +2817,18 @@
       await hydrateMedia();
 
       // URL params
-      const params = new URLSearchParams(location.search);
-      const pv = (params.get("v") || "").toLowerCase();
-      if (["v1", "v2", "v3", "v4"].includes(pv)) {
-        currentVersion = pv;
-        currentDirTab = pv;
-      }
-      if (params.get("clean") === "1") {
-        document.body.classList.add("clean-mode");
-        showCleanToast();
-      }
+      try {
+        const params = new URLSearchParams(location.search);
+        const pv = (params.get("v") || "").toLowerCase();
+        if (["v1", "v2", "v3", "v4"].includes(pv)) {
+          currentVersion = pv;
+          currentDirTab = pv;
+        }
+        if (params.get("clean") === "1") {
+          document.body.classList.add("clean-mode");
+          showCleanToast();
+        }
+      } catch (_) {}
 
       syncGlobalInputs();
       applyVersionVisibility();
@@ -2664,13 +2853,16 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         const hint = document.getElementById("dirSaveHint");
         if (hint) hint.textContent = "✓ 已自动保存至本地浏览器";
-      } catch (_) {}
+      } catch (_) {
+        const hint = document.getElementById("dirSaveHint");
+        if (hint) hint.textContent = "预览模式 · 修改实时生效";
+      }
     }
 
     function fitPhoneToViewport() {
       const frame = document.getElementById("phoneFrame");
       if (!frame || document.body.classList.contains("clean-mode") || window.innerWidth <= 860) {
-        frame.style.transform = "";
+        if (frame) frame.style.transform = "";
         return;
       }
       const slot = document.getElementById("phoneStageSlot");
@@ -2721,10 +2913,25 @@
 
     function updateStatusBar() {
       const bar = document.getElementById("iosStatusBar");
-      const isDarkText = currentVersion === "v2" && state.v2.subView === "2a";
+      const screen = document.getElementById("phoneScreen");
+      const isLightTop = currentVersion === "v2" && state.v2.subView === "2a";
       const hideV4 = currentVersion === "v4" && state.v4.hideStatusBar;
-      bar.classList.toggle("dark", isDarkText);
-      bar.classList.toggle("hidden", !state.global.showStatusBar || hideV4);
+      const barHidden = !state.global.showStatusBar || hideV4;
+      bar.classList.toggle("dark", isLightTop);
+      bar.classList.toggle("hidden", barHidden);
+      if (screen) screen.classList.toggle("no-sim-bar", barHidden);
+      const tc = document.getElementById("themeColorMeta");
+      const bgHex = currentVersion === "v1"
+        ? "#FFFFFF"
+        : (currentVersion === "v2" && state.v2.subView === "2a" ? "#F4F5F7" : "#000000");
+      if (tc) tc.setAttribute("content", bgHex);
+      if (document.body.classList.contains("clean-mode") || window.innerWidth <= 860) {
+        document.documentElement.style.backgroundColor = bgHex;
+        document.body.style.backgroundColor = bgHex;
+      } else {
+        document.documentElement.style.backgroundColor = "";
+        document.body.style.backgroundColor = "";
+      }
       document.getElementById("stClockTap").textContent = state.global.time || "14:28";
       document.getElementById("stNet").textContent = state.global.net || "5G";
       const bat = Math.max(1, Math.min(100, parseInt(state.global.battery || "88", 10) || 88));
@@ -2762,8 +2969,14 @@
     ========================================================= */
     function renderV1() {
       const p = state.v1;
-      document.getElementById("v1HeroImg").src = objUrls["v1_hero"] || ART.heroBanner;
-      document.getElementById("v1AvatarImg").src = objUrls["v1_avatar"] || ART.avatarJtj;
+      const heroEl = document.getElementById("v1HeroImg");
+      heroEl.onerror = () => { heroEl.onerror = null; heroEl.src = ART.heroBanner; };
+      heroEl.src = objUrls["v1_hero"] || p.heroUrl || ART.heroBanner;
+
+      const avEl = document.getElementById("v1AvatarImg");
+      avEl.onerror = () => { avEl.onerror = null; avEl.src = ART.avatarJtj; };
+      avEl.src = objUrls["v1_avatar"] || p.avatarUrl || ART.avatarJtj;
+
       document.getElementById("v1AvatarPlus").classList.toggle("hidden", !p.showAvatarPlus);
       document.getElementById("v1Name").textContent = p.nickname;
       const nb = document.getElementById("v1NameBadge");
@@ -2794,11 +3007,13 @@
       mb.classList.toggle("hidden", !String(p.msgBadge || "").trim());
 
       document.getElementById("v1WorksGrid").innerHTML = p.works.map((w) => {
-        const src = objUrls[w.coverKey] || ART[w.defaultArt] || ART.vlogDay;
+        const fallbackArt = ART[w.defaultArt] || ART.vlogDay;
+        const src = objUrls[w.coverKey] || w.coverUrl || fallbackArt;
+        const onErr = `onerror="this.onerror=null;this.src='${fallbackArt}'"`;
         if (w.isDraft) {
           return `
             <div class="v1-cell" onclick="phoneToast('草稿箱·${esc(p.draftCount)}')">
-              <img src="${src}" alt="草稿箱" />
+              <img src="${src}" ${onErr} alt="草稿箱" />
               <div class="v1-cell-scrim"></div>
               <div class="v1-badge-draft">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
@@ -2808,7 +3023,7 @@
         }
         return `
           <div class="v1-cell" onclick="phoneToast('${esc(w.title)}')">
-            <img src="${src}" alt="${esc(w.title)}" />
+            <img src="${src}" ${onErr} alt="${esc(w.title)}" />
             <div class="v1-cell-scrim"></div>
             ${w.pinned ? `<div class="v1-badge-pin">置顶</div>` : ""}
             <div class="v1-cell-title">${esc(w.title)}</div>
@@ -2821,15 +3036,15 @@
     }
 
     /* =========================================================
-       V2 Render (2A Analytics + 2B Warm Comments)
+       V2 Render (2A Analytics + 2B Warm Comments + 2C 6-Grid)
     ========================================================= */
     function setV2Sub(sub) {
-      state.v2.subView = sub;
-      document.getElementById("v2SubA").classList.toggle("active", sub === "2a");
-      document.getElementById("v2SubB").classList.toggle("active", sub === "2b");
+      state.v2.subView = sub === "2b" ? "2b" : "2a";
+      document.getElementById("v2SubA").classList.toggle("active", state.v2.subView === "2a");
+      document.getElementById("v2SubB").classList.toggle("active", state.v2.subView === "2b");
       updateStatusBar();
       const vid = document.getElementById("v2BgVideo");
-      if (sub === "2b") {
+      if (state.v2.subView === "2b") {
         const vSrc = objUrls["v2_video"] || state.v2.videoUrl;
         if (vSrc && vid) { vid.muted = !!state.v2.muted; vid.play().catch(() => {}); }
       } else if (vid) {
@@ -2841,8 +3056,11 @@
 
     function renderV2() {
       const d = state.v2;
+      if (d.subView !== "2b") d.subView = "2a";
       document.getElementById("v2SubA").classList.toggle("active", d.subView === "2a");
       document.getElementById("v2SubB").classList.toggle("active", d.subView === "2b");
+      const subC = document.getElementById("v2SubC");
+      if (subC) subC.classList.toggle("active", d.subView === "2c");
 
       const poster = objUrls["v2_cover"] || (mediaMeta["v2_video"] && mediaMeta["v2_video"].posterDataUrl) || ART.courtyardDog;
       document.getElementById("v2ThumbImg").src = poster;
@@ -3146,7 +3364,6 @@
       if (all.length <= 4) { phoneToast("请先保留至少5条评论"); return; }
 
       surgeRunning = true;
-      // Show initial 4 calm-ish bottom items, pop remaining one by one on top
       const initial = all.slice(-4).map((c) => ({ ...c, _pop: false }));
       const queue = all.slice(0, all.length - 4).reverse();
       surgeVisibleComments = initial;
@@ -3314,9 +3531,11 @@
           </div>
 
           <div class="card">
-            <div class="card-title">头像与头图上传</div>
+            <div class="card-title">头像与头图（本地上传 / 仓库路径）</div>
             <div class="field">${mediaSlotHtml("v1_avatar", "上传头像", "IndexedDB 本地保存", false)}</div>
+            <div class="field"><label class="lbl">头像路径（config.json）</label><input class="inp" value="${escAttr(p.avatarUrl || "")}" oninput="state.v1.avatarUrl=this.value;renderV1();saveState();" placeholder="./assets/avatar.jpg" /></div>
             <div class="field">${mediaSlotHtml("v1_hero", "上传主页背景头图", "建议横图或 3:2 氛围图", false)}</div>
+            <div class="field"><label class="lbl">头图路径（config.json）</label><input class="inp" value="${escAttr(p.heroUrl || "")}" oninput="state.v1.heroUrl=this.value;renderV1();saveState();" placeholder="./assets/banner.jpg" /></div>
           </div>
 
           <div class="card">
@@ -3330,10 +3549,11 @@
                   </label>
                 </div>
                 ${w.isDraft ? "" : `
-                  <div class="row-2">
+                  <div class="row-2" style="margin-bottom:5px;">
                     <input class="inp" value="${escAttr(w.title)}" oninput="state.v1.works[${i}].title=this.value;renderV1();saveState();" placeholder="标题" />
                     <input class="inp" value="${escAttr(w.views)}" oninput="state.v1.works[${i}].views=this.value;renderV1();saveState();" placeholder="播放量" />
-                  </div>`}
+                  </div>
+                  <input class="inp" value="${escAttr(w.coverUrl || "")}" oninput="state.v1.works[${i}].coverUrl=this.value;renderV1();saveState();" placeholder="封面路径，如 ./assets/work${i}.jpg" />`}
               </div>`).join("")}
           </div>`;
       } else if (currentDirTab === "v2") {
@@ -3341,7 +3561,7 @@
         body.innerHTML = `
           <div class="seg-2">
             <button class="seg-btn ${d.subView === "2a" ? "active" : ""}" onclick="setV2Sub('2a')">2A 作品后台数据</button>
-            <button class="seg-btn ${d.subView === "2b" ? "active" : ""}" onclick="setV2Sub('2b')">2B 爷爷视频评论区</button>
+            <button class="seg-btn ${d.subView === "2b" ? "active" : ""}" onclick="setV2Sub('2b')">2B 爷爷视频暖评</button>
           </div>
 
           <div class="card">
@@ -3519,7 +3739,7 @@
           <div class="card">
             <div class="card-title">配置导出 / 导入 / 重置</div>
             <p class="note" style="margin-bottom:9px;">
-              本地上传的视频存储在当前浏览器的 <b>IndexedDB</b> 中（不会上传到服务器）。部署到 GitHub Pages 给多台手机共用时，请把压缩后的小 <code>.mp4</code> 放进仓库，并在 <code>config.json</code> 的 <code>videoUrl</code> 字段填入相对路径（如 <code>./dog.mp4</code>）。
+              本地上传的视频存储在当前浏览器的 <b>IndexedDB</b> 中（不会上传到服务器）。部署到 GitHub Pages 给多台手机共用时，请把压缩后的小 <code>.mp4</code> 放进仓库，并在 <code>config.json</code> 的 <code>videoUrl</code> 字段填入相对路径（如 <code>./assets/v2_grandpa.mp4</code>）。
             </p>
             <button class="btn btn-sage btn-block" onclick="exportConfigJson()">导出 config.json</button>
             <label class="btn btn-block" style="margin-top:6px;cursor:pointer;">
@@ -3615,7 +3835,7 @@
       await mediaClearAll();
       Object.keys(objUrls).forEach((k) => { URL.revokeObjectURL(objUrls[k]); delete objUrls[k]; });
       Object.keys(mediaMeta).forEach((k) => delete mediaMeta[k]);
-      localStorage.removeItem(STORAGE_KEY);
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
       state = structuredClone(DEFAULT_STATE);
       syncGlobalInputs();
       renderActiveVersion();
@@ -3669,9 +3889,9 @@
     function bindEvents() {
       window.addEventListener("resize", fitPhoneToViewport);
 
-      // Triple-tap status bar clock to re-open Director Panel from clean mode
+      // Triple-tap status bar clock or invisible top-left corner to re-open Director Panel
       let taps = 0, tapTimer = null;
-      document.getElementById("stClockTap").addEventListener("click", () => {
+      const handleTripleTap = () => {
         taps++;
         clearTimeout(tapTimer);
         if (taps >= 3) {
@@ -3679,13 +3899,17 @@
           if (document.body.classList.contains("clean-mode") && window.innerWidth > 860) {
             document.body.classList.remove("clean-mode");
             fitPhoneToViewport();
+            updateStatusBar();
           } else {
             toggleDirectorForce(true);
           }
         } else {
           tapTimer = setTimeout(() => { taps = 0; }, 650);
         }
-      });
+      };
+      document.getElementById("stClockTap").addEventListener("click", handleTripleTap);
+      const hotspot = document.getElementById("cornerReopenTap");
+      if (hotspot) hotspot.addEventListener("click", handleTripleTap);
 
       document.addEventListener("keydown", (e) => {
         const tag = (e.target && e.target.tagName) || "";
