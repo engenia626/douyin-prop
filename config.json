@@ -1,0 +1,460 @@
+{
+  "global": {
+    "time": "14:28",
+    "net": "5G",
+    "battery": "88",
+    "showStatusBar": true
+  },
+  "v1": {
+    "nickname": "今天见",
+    "douyinId": "jintianjian_xj",
+    "visitors": "18",
+    "likes": "3.3万",
+    "mutual": "42",
+    "following": "186",
+    "followers": "1.6万",
+    "bio": "全职记录生活｜把普通的日子拍下来\n偶尔回家，多半在赶稿\n合作私信：jtj_work@163.com",
+    "music": "回家路上听的歌",
+    "showMusic": true,
+    "tags": "四川·成都, 女·24岁",
+    "showAvatarPlus": true,
+    "nameBadge": "5",
+    "showNameBadge": false,
+    "privateCount": "6",
+    "draftCount": "2",
+    "msgBadge": "99+",
+    "friendBadge": "",
+    "works": [
+      {
+        "id": "w_draft",
+        "isDraft": true,
+        "pinned": false,
+        "title": "草稿箱",
+        "views": "",
+        "coverKey": "v1_w_draft",
+        "defaultArt": "draft"
+      },
+      {
+        "id": "w_1",
+        "isDraft": false,
+        "pinned": true,
+        "title": "全职自媒体博主的一天",
+        "views": "6.2万",
+        "coverKey": "v1_w_1",
+        "defaultArt": "vlogDay"
+      },
+      {
+        "id": "w_2",
+        "isDraft": false,
+        "pinned": false,
+        "title": "10分钟早八伪素颜妆教",
+        "views": "1.1万",
+        "coverKey": "v1_w_2",
+        "defaultArt": "makeup"
+      },
+      {
+        "id": "w_3",
+        "isDraft": false,
+        "pinned": false,
+        "title": "居家瑜伽拉伸｜晚饭前动一动",
+        "views": "1.4万",
+        "coverKey": "v1_w_3",
+        "defaultArt": "yoga"
+      },
+      {
+        "id": "w_4",
+        "isDraft": false,
+        "pinned": false,
+        "title": "独居第412天，凌晨两点还在改最后一版脚本",
+        "views": "1.8万",
+        "coverKey": "v1_w_4",
+        "defaultArt": "lateNight"
+      },
+      {
+        "id": "w_5",
+        "isDraft": false,
+        "pinned": false,
+        "title": "成都雨天咖啡馆剪片｜甲方的第5版修改意见",
+        "views": "8,420",
+        "coverKey": "v1_w_5",
+        "defaultArt": "cafe"
+      }
+    ]
+  },
+  "v2": {
+    "subView": "2a",
+    "title": "周爷爷护花实录｜本来想好好介绍花结果……",
+    "meta": "昨天 18:24 · 00:58 · 公开",
+    "insight": "表现超过 96% 同类作品，流量持续上升中",
+    "metrics": {
+      "plays": "18.4万",
+      "playsSub": "↑ +2.3万",
+      "likes": "1.18万",
+      "likesSub": "点赞率 6.4%",
+      "comments": "842",
+      "commentsSub": "互动飙升",
+      "shares": "3,264",
+      "sharesSub": "↑ 超均值",
+      "collects": "2,190",
+      "collectsSub": "收藏率 1.2%",
+      "newFans": "+1,482",
+      "newFansSub": "转粉率 0.8%"
+    },
+    "quality": {
+      "finish": "38.6%",
+      "avgSec": "34.2s",
+      "sec5": "68.4%",
+      "skip2": "16.3%"
+    },
+    "sources": [
+      {
+        "label": "推荐页",
+        "pct": 78
+      },
+      {
+        "label": "关注页",
+        "pct": 12
+      },
+      {
+        "label": "搜索",
+        "pct": 6
+      },
+      {
+        "label": "个人主页",
+        "pct": 4
+      }
+    ],
+    "videoUrl": "",
+    "drawerHeight": 68,
+    "showBackDataBtn": true,
+    "muted": true,
+    "comments": [
+      {
+        "id": "v2c1",
+        "user": "山野小梨",
+        "text": "哈哈哈哈哈哈",
+        "likes": 3126,
+        "time": "1小时前",
+        "ip": "四川",
+        "liked": false
+      },
+      {
+        "id": "v2c2",
+        "user": "晚风折耳",
+        "text": "哎呀想我爷爷了",
+        "likes": 2480,
+        "time": "2小时前",
+        "ip": "广东",
+        "liked": false
+      },
+      {
+        "id": "v2c3",
+        "user": "橘子汽水",
+        "text": "好可爱呀",
+        "likes": 1912,
+        "time": "55分钟前",
+        "ip": "浙江",
+        "liked": false
+      },
+      {
+        "id": "v2c4",
+        "user": "一颗脆桃",
+        "text": "未见其狗只闻狗尾气",
+        "likes": 1654,
+        "time": "1小时前",
+        "ip": "重庆",
+        "liked": false
+      },
+      {
+        "id": "v2c5",
+        "user": "小禾苗",
+        "text": "爷爷抱花盆那一下真的又急又憨，笑死我了",
+        "likes": 1208,
+        "time": "40分钟前",
+        "ip": "上海",
+        "liked": false
+      },
+      {
+        "id": "v2c6",
+        "user": "林知了",
+        "text": "这种慢节奏好舒服，更新太少啦今天见",
+        "likes": 896,
+        "time": "3小时前",
+        "ip": "四川",
+        "liked": false
+      },
+      {
+        "id": "v2c7",
+        "user": "一颗小丸子",
+        "text": "院子打理得真好，看得我也想回老家了",
+        "likes": 742,
+        "time": "28分钟前",
+        "ip": "北京",
+        "liked": false
+      },
+      {
+        "id": "v2c8",
+        "user": "momo",
+        "text": "爷爷最后挠头尴尬笑那个眼神太真诚了",
+        "likes": 615,
+        "time": "22分钟前",
+        "ip": "湖北",
+        "liked": false
+      },
+      {
+        "id": "v2c9",
+        "user": "木易杨",
+        "text": "蹲一个花开的后续！",
+        "likes": 498,
+        "time": "18分钟前",
+        "ip": "江苏",
+        "liked": false
+      },
+      {
+        "id": "v2c10",
+        "user": "阿川",
+        "text": "追狗保护花盆的背影我看了五遍哈哈哈",
+        "likes": 326,
+        "time": "12分钟前",
+        "ip": "四川",
+        "liked": false
+      }
+    ]
+  },
+  "v3": {
+    "activeIndex": 0,
+    "msgBadge": "2",
+    "muted": false,
+    "videos": [
+      {
+        "id": "v3_1",
+        "mediaKey": "v3_video_1",
+        "avatarKey": "v1_avatar",
+        "defaultAvatar": "avatarJtj",
+        "defaultArt": "cactus",
+        "videoUrl": "",
+        "author": "今天见",
+        "followed": false,
+        "caption": "这个花一定要少晒太阳，人家不想晒黑，就像要少给仙人掌浇水一样，人家天生不爱喝水🌵 #周爷爷的种花小课堂 #记录生活",
+        "music": "今天见创作的原声 - 今天见",
+        "likes": "5,620",
+        "liked": false,
+        "comments": "418",
+        "stars": "1,204",
+        "starred": false,
+        "shares": "685",
+        "commentItems": [
+          {
+            "user": "阿屿",
+            "text": "爷爷语气好可爱啊哈哈哈",
+            "likes": 128,
+            "time": "1小时前",
+            "ip": "四川"
+          },
+          {
+            "user": "早点睡",
+            "text": "我家阳台的仙人掌都被我浇死了",
+            "likes": 94,
+            "time": "42分钟前",
+            "ip": "浙江"
+          },
+          {
+            "user": "青提乌龙",
+            "text": "学到了，少浇水少晒太阳！",
+            "likes": 52,
+            "time": "25分钟前",
+            "ip": "广东"
+          }
+        ]
+      },
+      {
+        "id": "v3_2",
+        "mediaKey": "v3_video_2",
+        "avatarKey": "v3_avatar_2",
+        "defaultAvatar": "avatarOther",
+        "defaultArt": "herbalSoup",
+        "videoUrl": "",
+        "author": "慢食养身志",
+        "followed": false,
+        "caption": "经常熬夜加班？养生药膳大分享来啦！百合、红枣、莲子这么炖才润燥安神，赶快收藏起来煮给家人喝🥣 #养生食谱 #熬夜党必备 #药膳汤",
+        "music": "慢食养身志创作的原声 - 慢食养身志",
+        "likes": "2.4万",
+        "liked": false,
+        "comments": "1,306",
+        "stars": "1.9万",
+        "starred": false,
+        "shares": "4,820",
+        "commentItems": [
+          {
+            "user": "今天也不熬夜",
+            "text": "马上收藏！这周就炖给妈妈喝",
+            "likes": 412,
+            "time": "2小时前",
+            "ip": "上海"
+          },
+          {
+            "user": "林知",
+            "text": "百合和红枣放一起真的特别润",
+            "likes": 263,
+            "time": "1小时前",
+            "ip": "江苏"
+          },
+          {
+            "user": "苏木",
+            "text": "莲子要不要去芯呀？",
+            "likes": 118,
+            "time": "35分钟前",
+            "ip": "北京"
+          }
+        ]
+      }
+    ]
+  },
+  "v4": {
+    "totalCount": 2841,
+    "sortLabel": "热度",
+    "exposedPct": 30,
+    "hideStatusBar": false,
+    "hideCornerBadge": false,
+    "muted": true,
+    "videoUrl": "",
+    "surgeSpeedMs": 900,
+    "comments": [
+      {
+        "id": "v4c1",
+        "user": "晚风折耳",
+        "text": "好感人啊",
+        "likes": 4120,
+        "time": "2小时前",
+        "ip": "广东",
+        "liked": false,
+        "replies": []
+      },
+      {
+        "id": "v4c2",
+        "user": "今天也不想上班",
+        "text": "绝对摆拍",
+        "likes": 3286,
+        "time": "52分钟前",
+        "ip": "浙江",
+        "liked": false,
+        "replies": [
+          {
+            "user": "小禾苗",
+            "text": "别说这么难听吧",
+            "likes": 618,
+            "time": "36分钟前",
+            "ip": "四川"
+          },
+          {
+            "user": "momo",
+            "text": "前面哪来的圣母？",
+            "likes": 1043,
+            "time": "29分钟前",
+            "ip": "江苏"
+          }
+        ]
+      },
+      {
+        "id": "v4c3",
+        "user": "一颗脆桃",
+        "text": "博主真的挺过分的 消费老爷子",
+        "likes": 2894,
+        "time": "40分钟前",
+        "ip": "上海",
+        "liked": false,
+        "replies": []
+      },
+      {
+        "id": "v4c4",
+        "user": "街角吃面小陈",
+        "text": "这个老爷子我认识的，姓周，就住我家边边上",
+        "likes": 2512,
+        "time": "1小时前",
+        "ip": "四川",
+        "liked": false,
+        "replies": []
+      },
+      {
+        "id": "v4c5",
+        "user": "清醒一点",
+        "text": "深情人设",
+        "likes": 2107,
+        "time": "33分钟前",
+        "ip": "北京",
+        "liked": false,
+        "replies": []
+      },
+      {
+        "id": "v4c6",
+        "user": "汽水加冰",
+        "text": "这博主太过分了啥都往外发我感觉人家根本不愿意",
+        "likes": 1735,
+        "time": "25分钟前",
+        "ip": "重庆",
+        "liked": false,
+        "replies": []
+      },
+      {
+        "id": "v4c7",
+        "user": "阿川",
+        "text": "涉及到个人隐私了吧",
+        "likes": 1462,
+        "time": "48分钟前",
+        "ip": "湖北",
+        "liked": false,
+        "replies": []
+      },
+      {
+        "id": "v4c8",
+        "user": "橘子汽水",
+        "text": "这老头子怎么也跟着炒作",
+        "likes": 1289,
+        "time": "19分钟前",
+        "ip": "山东",
+        "liked": false,
+        "replies": []
+      },
+      {
+        "id": "v4c9",
+        "user": "路过的风",
+        "text": "想我爷爷奶奶了",
+        "likes": 946,
+        "time": "3小时前",
+        "ip": "福建",
+        "liked": false,
+        "replies": []
+      },
+      {
+        "id": "v4c10",
+        "user": "无语子99",
+        "text": "早觉得这老头很烦了",
+        "likes": 782,
+        "time": "16分钟前",
+        "ip": "湖南",
+        "liked": false,
+        "replies": []
+      },
+      {
+        "id": "v4c11",
+        "user": "山月不知心",
+        "text": "从前车马很慢",
+        "likes": 524,
+        "time": "2小时前",
+        "ip": "云南",
+        "liked": false,
+        "replies": []
+      },
+      {
+        "id": "v4c12",
+        "user": "用户738291",
+        "text": "666",
+        "likes": 119,
+        "time": "11分钟前",
+        "ip": "河南",
+        "liked": false,
+        "replies": []
+      }
+    ]
+  }
+}

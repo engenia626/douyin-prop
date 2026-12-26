@@ -1,0 +1,3719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>今天见 - 抖音拍摄道具 (V1-V4)</title>
+  <style>
+    :root {
+      /* Light Minimalist Studio Tokens */
+      --studio-bg: #F6F6F3;
+      --studio-card: #FFFFFF;
+      --studio-border: #E4E4DF;
+      --studio-ink: #252523;
+      --studio-muted: #70706A;
+      --studio-sage: #6B7F71;
+      --studio-sage-soft: #EEF2EF;
+
+      /* Douyin China iOS UI Tokens */
+      --dy-pink: #FE2C55;
+      --dy-pink-soft: #FFF0F3;
+      --dy-yellow: #FACE15;
+      --dy-green: #0BE06B;
+      --dy-ink: #161823;
+      --dy-sub: #8A8B94;
+      --dy-gray: #F1F1F2;
+      --dy-analytics-bg: #F4F5F7;
+
+      --font-sans: "PingFang SC", "SF Pro Text", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      background: var(--studio-bg);
+      color: var(--studio-ink);
+    }
+
+    .ui-noselect {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    input, textarea, select, button {
+      font-family: inherit;
+    }
+
+    /* =========================================================
+       Stage & Responsive Phone Bezel
+    ========================================================= */
+    .stage {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 16px 20px;
+      background: var(--studio-bg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .phone-stage-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .phone-frame {
+      width: 390px;
+      height: 844px;
+      border-radius: 48px;
+      background: #000000;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow:
+        0 26px 70px rgba(37, 37, 35, 0.16),
+        0 0 0 9px #1F1F1D,
+        0 0 0 11px #D5D5CE;
+      transform-origin: center center;
+      transition: transform 0.18s ease;
+    }
+
+    /* Dynamic Island subtle pill on desktop frame only */
+    .bezel-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 112px;
+      height: 30px;
+      border-radius: 20px;
+      background: #050505;
+      z-index: 95;
+      pointer-events: none;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Clean Filming Mode (?clean=1 or F) */
+    body.clean-mode .stage {
+      padding: 0;
+      gap: 0;
+      background: #000000;
+    }
+    body.clean-mode .phone-stage-slot {
+      width: 100dvw;
+      height: 100dvh;
+    }
+    body.clean-mode .phone-frame {
+      width: 100dvw !important;
+      height: 100dvh !important;
+      border-radius: 0;
+      box-shadow: none;
+      transform: none !important;
+    }
+    body.clean-mode .bezel-island {
+      display: none;
+    }
+    body.clean-mode .director-panel {
+      display: none !important;
+    }
+    body.clean-mode .director-panel.force-open {
+      display: flex !important;
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: 410px;
+      max-width: calc(100dvw - 24px);
+      height: auto !important;
+      z-index: 999;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Real Mobile Viewport (< 860px) */
+    @media (max-width: 860px) {
+      .stage {
+        padding: 0;
+        gap: 0;
+        background: #000000;
+      }
+      .phone-frame {
+        width: 100dvw !important;
+        height: 100dvh !important;
+        border-radius: 0;
+        box-shadow: none;
+        transform: none !important;
+      }
+      .bezel-island {
+        display: none;
+      }
+      .director-panel {
+        display: none !important;
+        position: fixed;
+        inset: 8px;
+        width: auto !important;
+        height: auto !important;
+        z-index: 999;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
+      }
+      .director-panel.force-open {
+        display: flex !important;
+      }
+    }
+
+    /* Clean mode subtle toast */
+    .clean-toast {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(37, 37, 35, 0.88);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      z-index: 1200;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+    }
+    .clean-toast.show { opacity: 1; }
+
+    /* In-phone tiny toast */
+    .phone-toast {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(22, 24, 35, 0.88);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 200;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+    .phone-toast.show { opacity: 1; }
+
+    /* =========================================================
+       iOS Status Bar (Global inside Phone)
+    ========================================================= */
+    .ios-status-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(44px + var(--safe-top));
+      padding: calc(12px + var(--safe-top)) 22px 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 80;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      pointer-events: none;
+    }
+    .ios-status-bar.dark {
+      color: #161823;
+    }
+    .ios-status-bar.hidden {
+      display: none;
+    }
+    .st-clock {
+      pointer-events: auto;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 4px;
+      margin-left: -4px;
+      border-radius: 6px;
+    }
+    .st-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .st-signal {
+      display: flex;
+      align-items: flex-end;
+      gap: 1.6px;
+      height: 11px;
+    }
+    .st-signal span {
+      width: 2.6px;
+      background: currentColor;
+      border-radius: 1px;
+    }
+    .st-net {
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 1px;
+      letter-spacing: -0.2px;
+    }
+    .st-battery {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5px;
+      margin-left: 1px;
+    }
+    .st-bat-body {
+      width: 25px;
+      height: 12.5px;
+      border-radius: 3.5px;
+      border: 1.2px solid currentColor;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      opacity: 0.92;
+    }
+    .st-bat-fill {
+      position: absolute;
+      left: 1px;
+      top: 1px;
+      bottom: 1px;
+      background: currentColor;
+      border-radius: 1.8px;
+      opacity: 0.9;
+    }
+    .st-bat-num {
+      position: relative;
+      z-index: 2;
+      font-size: 8.5px;
+      font-weight: 800;
+      line-height: 1;
+      color: #161823;
+      mix-blend-mode: difference;
+      filter: invert(1);
+    }
+    .ios-status-bar.dark .st-bat-num {
+      color: #FFFFFF;
+      mix-blend-mode: normal;
+      filter: none;
+    }
+    .st-bat-cap {
+      width: 1.8px;
+      height: 4.5px;
+      background: currentColor;
+      border-radius: 0 2px 2px 0;
+      opacity: 0.65;
+    }
+
+    /* Hide scrollbars inside phone views */
+    .scroll-hide {
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .scroll-hide::-webkit-scrollbar { display: none; }
+
+    /* Version Containers */
+    .version-view {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .version-view.active {
+      display: flex;
+    }
+
+    /* =========================================================
+       V1 — 抖音个人主页 (镜29)
+    ========================================================= */
+    .v1-scroll {
+      flex: 1;
+      background: #FFFFFF;
+      padding-bottom: calc(56px + var(--safe-bottom));
+    }
+    .v1-hero {
+      position: relative;
+      width: 100%;
+      height: 196px;
+      background: #6B7F71;
+      overflow: hidden;
+    }
+    .v1-hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .v1-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(22, 24, 35, 0.42) 0%, rgba(22, 24, 35, 0.08) 52%, rgba(22, 24, 35, 0.46) 100%);
+    }
+    .v1-hero-bar {
+      position: absolute;
+      top: calc(50px + var(--safe-top));
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 5;
+    }
+    .v1-glass-pill {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: rgba(20, 22, 28, 0.34);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 0.5px solid rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .v1-glass-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(20, 22, 28, 0.34);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      border: 0.5px solid rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .v1-hero-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .v1-card {
+      position: relative;
+      margin-top: -20px;
+      border-radius: 18px 18px 0 0;
+      background: #FFFFFF;
+      padding: 0 14px;
+      z-index: 6;
+    }
+    .v1-identity {
+      display: flex;
+      align-items: flex-end;
+      gap: 13px;
+      transform: translateY(-24px);
+      margin-bottom: -10px;
+    }
+    .v1-avatar-wrap {
+      position: relative;
+      width: 86px;
+      height: 86px;
+      flex-shrink: 0;
+    }
+    .v1-avatar {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #FFFFFF;
+      background: #EAEAE4;
+      display: block;
+    }
+    .v1-avatar-plus {
+      position: absolute;
+      right: 1px;
+      bottom: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--dy-green);
+      border: 2px solid #FFFFFF;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .v1-avatar-plus.hidden { display: none; }
+    .v1-id-meta {
+      flex: 1;
+      padding-bottom: 4px;
+      min-width: 0;
+    }
+    .v1-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .v1-name {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--dy-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .v1-name-badge {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--dy-pink);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v1-name-badge.hidden { display: none; }
+    .v1-dyid-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--dy-sub);
+      cursor: pointer;
+    }
+    .v1-ai-pill {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: var(--dy-gray);
+      color: #505259;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .v1-stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 0 11px;
+    }
+    .v1-stats-left {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+    }
+    .v1-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .v1-stat-num {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--dy-ink);
+      line-height: 1.15;
+    }
+    .v1-stat-lbl {
+      font-size: 11.5px;
+      color: var(--dy-sub);
+      margin-top: 2px;
+    }
+    .v1-edit-btn {
+      height: 34px;
+      padding: 0 17px;
+      border-radius: 8px;
+      background: var(--dy-gray);
+      border: none;
+      color: var(--dy-ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .v1-bio {
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--dy-ink);
+      white-space: pre-line;
+      margin-bottom: 6px;
+    }
+    .v1-music {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--dy-ink);
+      margin-bottom: 7px;
+    }
+    .v1-music.hidden { display: none; }
+    .v1-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .v1-tag {
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 4px;
+      background: #F2F2F3;
+      color: #6B6D76;
+      font-size: 11.5px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .v1-utils {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 0 10px;
+      margin: 0 -8px;
+      border-bottom: 0.5px solid #F0F0F2;
+    }
+    .v1-util-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--dy-ink);
+      padding: 4px 0;
+    }
+
+    .v1-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      margin: 0 -14px;
+      padding: 0 4px;
+      border-bottom: 0.5px solid #ECECEF;
+      position: sticky;
+      top: 0;
+      background: #FFFFFF;
+      z-index: 10;
+    }
+    .v1-tab {
+      flex: 1;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 14.5px;
+      color: #777983;
+      font-weight: 500;
+      position: relative;
+      cursor: pointer;
+    }
+    .v1-tab.active {
+      color: var(--dy-ink);
+      font-weight: 700;
+    }
+    .v1-tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 16%;
+      right: 16%;
+      height: 2.5px;
+      background: var(--dy-ink);
+      border-radius: 2px;
+    }
+
+    .v1-private-row {
+      margin: 9px -4px 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 0.5px solid #E9E9EC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--dy-ink);
+    }
+    .v1-private-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+    .v1-private-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #3A3D3B, #6B7F71);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+    .v1-private-right {
+      color: var(--dy-sub);
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .v1-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin: 0 -14px;
+      background: #FFFFFF;
+    }
+    .v1-cell {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #EAEAE4;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .v1-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .v1-cell-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, transparent 45%, rgba(0, 0, 0, 0.52) 100%);
+      pointer-events: none;
+    }
+    .v1-badge-draft {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2.5px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--dy-ink);
+      font-size: 10.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .v1-badge-pin {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 1.5px 5px;
+      border-radius: 3px;
+      background: var(--dy-yellow);
+      color: var(--dy-ink);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .v1-cell-title {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 24px;
+      color: #FFFFFF;
+      font-size: 11px;
+      line-height: 1.3;
+      font-weight: 600;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .v1-cell-views {
+      position: absolute;
+      left: 6px;
+      bottom: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Bottom Navigation Bars (Light for V1, Dark for V3) */
+    .dy-bottom-nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(56px + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      background: #FFFFFF;
+      border-top: 0.5px solid #EAEAEF;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      z-index: 40;
+    }
+    .dy-bottom-nav.dark {
+      background: #000000;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.12);
+    }
+    .dy-nav-item {
+      position: relative;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 500;
+      color: #8A8B94;
+      cursor: pointer;
+    }
+    .dy-nav-item.active {
+      color: var(--dy-ink);
+      font-weight: 700;
+    }
+    .dy-bottom-nav.dark .dy-nav-item {
+      color: rgba(255, 255, 255, 0.65);
+    }
+    .dy-bottom-nav.dark .dy-nav-item.active {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .dy-nav-badge {
+      position: absolute;
+      top: 9px;
+      right: 5px;
+      min-width: 18px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--dy-pink);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      border: 1.5px solid #FFFFFF;
+    }
+    .dy-bottom-nav.dark .dy-nav-badge {
+      border-color: #000000;
+      right: 8px;
+    }
+    .dy-nav-badge.hidden { display: none; }
+    .dy-plus-light {
+      width: 40px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2.2px solid #161823;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #161823;
+    }
+    .dy-plus-dark {
+      width: 42px;
+      height: 28px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000000;
+      box-shadow: -2.5px 0 0 #25F4EE, 2.5px 0 0 #FE2C55;
+    }
+
+    /* =========================================================
+       V2 — 2A 作品后台数据 (镜44) & 2B 评论区 (镜45)
+    ========================================================= */
+    .v2-sub {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+    }
+    .v2-sub.active { display: flex; }
+
+    /* 2A Analytics */
+    .v2a-wrap {
+      background: var(--dy-analytics-bg);
+    }
+    .v2a-header {
+      margin-top: calc(44px + var(--safe-top));
+      height: 44px;
+      padding: 0 12px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 0.5px solid #EAECEF;
+      flex-shrink: 0;
+    }
+    .v2a-header-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dy-ink);
+    }
+    .v2a-scroll {
+      flex: 1;
+      padding: 10px 12px calc(76px + var(--safe-bottom));
+    }
+    .v2a-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(22, 24, 35, 0.03);
+    }
+    .v2a-summary {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+    }
+    .v2a-thumb {
+      width: 52px;
+      height: 68px;
+      border-radius: 7px;
+      object-fit: cover;
+      background: #E2E5E3;
+      flex-shrink: 0;
+    }
+    .v2a-sum-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .v2a-sum-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dy-ink);
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .v2a-sum-meta {
+      font-size: 11.5px;
+      color: var(--dy-sub);
+    }
+    .v2a-live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      font-size: 11px;
+      color: var(--dy-pink);
+      font-weight: 500;
+    }
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--dy-pink);
+      animation: livePulse 1.6s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
+    }
+    .v2a-insight {
+      margin-top: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--dy-pink-soft);
+      color: var(--dy-pink);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .v2a-card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--dy-ink);
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .v2a-card-sub {
+      font-size: 11px;
+      color: var(--dy-sub);
+      font-weight: 400;
+    }
+    .v2a-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px 8px;
+    }
+    .v2a-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .v2a-m-lbl {
+      font-size: 11.5px;
+      color: var(--dy-sub);
+    }
+    .v2a-m-val {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--dy-ink);
+      letter-spacing: -0.3px;
+    }
+    .v2a-m-sub {
+      font-size: 10.5px;
+      color: var(--dy-pink);
+      font-weight: 500;
+    }
+    .v2a-quality-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .v2a-q-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dy-ink);
+    }
+    .v2a-q-lbl {
+      font-size: 10.5px;
+      color: var(--dy-sub);
+      margin-top: 2px;
+    }
+    .v2a-src-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+      font-size: 12px;
+    }
+    .v2a-src-row:last-child { margin-bottom: 0; }
+    .v2a-src-lbl { width: 54px; color: #505259; }
+    .v2a-src-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: #F0F1F4;
+      overflow: hidden;
+    }
+    .v2a-src-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--dy-pink);
+    }
+    .v2a-src-pct {
+      width: 34px;
+      text-align: right;
+      color: var(--dy-ink);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+    .v2a-footer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 12px calc(12px + var(--safe-bottom));
+      background: #FFFFFF;
+      border-top: 0.5px solid #E8E9EC;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .v2a-btn-play {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--dy-gray);
+      border: none;
+      color: var(--dy-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .v2a-btn-comments {
+      flex: 1;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--dy-pink);
+      border: none;
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       Shared Comment Drawer over Video Background (V2B & V4)
+    ========================================================= */
+    .video-bg-stage {
+      position: absolute;
+      inset: 0;
+      background: #101214;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .video-bg-stage video,
+    .video-bg-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .video-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.08) 45%, rgba(0, 0, 0, 0.5) 100%);
+      pointer-events: none;
+    }
+    .video-pause-glyph {
+      position: absolute;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      color: rgba(255, 255, 255, 0.72);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.4));
+    }
+    .video-bg-stage.paused .video-pause-glyph { opacity: 1; }
+
+    .comment-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 68%;
+      background: #FFFFFF;
+      border-radius: 15px 15px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 30;
+      transition: height 0.15s ease, transform 0.22s ease;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.18);
+    }
+    .comment-sheet.closed {
+      transform: translateY(100%);
+    }
+    .cs-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 2px;
+      background: #DCDCE0;
+      margin: 7px auto 2px;
+      flex-shrink: 0;
+    }
+    .cs-header {
+      height: 36px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 0.5px solid #F1F1F4;
+      flex-shrink: 0;
+    }
+    .cs-back-link {
+      position: absolute;
+      left: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6B6D76;
+      background: none;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .cs-back-link.hidden { display: none; }
+    .cs-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--dy-ink);
+    }
+    .cs-header-right {
+      position: absolute;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cs-sort-pill {
+      padding: 2.5px 7px;
+      border-radius: 999px;
+      background: #F2F2F4;
+      color: #5F6169;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .cs-close {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #F2F2F4;
+      border: none;
+      color: #505259;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .cs-list {
+      flex: 1;
+      padding: 12px 14px 10px;
+    }
+    .c-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .c-row.pop-in {
+      animation: commentPopIn 0.36s cubic-bezier(.18, .9, .32, 1);
+    }
+    @keyframes commentPopIn {
+      from { opacity: 0; transform: translateY(-14px) scale(0.98); background: #FFF5F7; }
+      to { opacity: 1; transform: translateY(0) scale(1); background: transparent; }
+    }
+    .c-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .c-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .c-name {
+      font-size: 12.5px;
+      color: #7D7F89;
+      font-weight: 500;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .c-text {
+      font-size: 14px;
+      line-height: 1.44;
+      color: var(--dy-ink);
+      word-break: break-word;
+    }
+    .c-meta {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #9A9BA4;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .c-reply-lbl {
+      font-weight: 600;
+      color: #6B6D76;
+    }
+    .c-like {
+      width: 34px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: #9A9BA4;
+      font-size: 11px;
+      cursor: pointer;
+      padding-top: 2px;
+    }
+    .c-like.liked {
+      color: var(--dy-pink);
+    }
+    .c-replies {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .c-reply-row {
+      display: flex;
+      gap: 8px;
+    }
+    .c-reply-row .c-avatar {
+      width: 24px;
+      height: 24px;
+      font-size: 11px;
+    }
+    .cs-input-bar {
+      padding: 8px 12px calc(10px + var(--safe-bottom));
+      border-top: 0.5px solid #ECECEF;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .cs-fake-input {
+      flex: 1;
+      height: 36px;
+      border-radius: 999px;
+      background: #F2F2F4;
+      padding: 0 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #9698A2;
+      font-size: 13px;
+    }
+    .cs-input-icons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #5C5E67;
+    }
+
+    /* =========================================================
+       V3 — 别人视角推荐流 (镜55, 消息红点 2)
+    ========================================================= */
+    .v3-wrap {
+      background: #000000;
+      color: #FFFFFF;
+    }
+    .v3-top-nav {
+      position: absolute;
+      top: calc(44px + var(--safe-top));
+      left: 0;
+      right: 0;
+      height: 40px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 30;
+      pointer-events: none;
+    }
+    .v3-tabs {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 0 auto;
+      padding-left: 24px;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 500;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+    .v3-tabs span.active {
+      color: #FFFFFF;
+      font-weight: 700;
+      position: relative;
+    }
+    .v3-tabs span.active::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 20%;
+      right: 20%;
+      height: 2.5px;
+      border-radius: 2px;
+      background: #FFFFFF;
+    }
+    .v3-search-btn {
+      color: #FFFFFF;
+      pointer-events: auto;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+    }
+    .v3-feed {
+      flex: 1;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+      margin-bottom: calc(56px + var(--safe-bottom));
+    }
+    .v3-feed::-webkit-scrollbar { display: none; }
+    .v3-slide {
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      background: #000000;
+      overflow: hidden;
+    }
+    .v3-media {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+    }
+    .v3-media video,
+    .v3-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .v3-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 260px;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+      pointer-events: none;
+    }
+    .v3-top-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 110px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    .v3-rail {
+      position: absolute;
+      right: 10px;
+      bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 17px;
+      z-index: 15;
+    }
+    .v3-av-box {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 5px;
+    }
+    .v3-av-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #FFFFFF;
+      display: block;
+    }
+    .v3-follow-btn {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--dy-pink);
+      color: #FFFFFF;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .v3-follow-btn.followed {
+      background: #FFFFFF;
+      color: var(--dy-pink);
+      font-size: 11px;
+    }
+    .v3-rail-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.48);
+    }
+    .v3-vinyl {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #333 35%, #111 72%, #292929 100%);
+      border: 7px solid #1C1C1C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      animation: vinylSpin 7s linear infinite;
+    }
+    .v3-slide.paused .v3-vinyl { animation-play-state: paused; }
+    .v3-vinyl img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+    @keyframes vinylSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .v3-info {
+      position: absolute;
+      left: 12px;
+      right: 76px;
+      bottom: 18px;
+      z-index: 15;
+      color: #FFFFFF;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+    }
+    .v3-author {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .v3-caption {
+      font-size: 14px;
+      line-height: 1.44;
+      margin-bottom: 7px;
+      word-break: break-word;
+    }
+    .v3-sound {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .v3-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(56px + var(--safe-bottom));
+      height: 2px;
+      background: rgba(255, 255, 255, 0.25);
+      z-index: 35;
+    }
+    .v3-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .v3-mute-chip {
+      position: absolute;
+      top: calc(92px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.58);
+      border: 0.5px solid rgba(255, 255, 255, 0.26);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      z-index: 35;
+      cursor: pointer;
+    }
+    .v3-mute-chip.show { display: inline-flex; }
+
+    /* V4 subtle corner badge toggle */
+    .v4-reopen-btn {
+      position: absolute;
+      right: 12px;
+      bottom: calc(24px + var(--safe-bottom));
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.62);
+      color: #FFFFFF;
+      border: 0.5px solid rgba(255, 255, 255, 0.25);
+      font-size: 12.5px;
+      z-index: 20;
+      cursor: pointer;
+      display: none;
+    }
+    .v4-reopen-btn.show { display: inline-flex; }
+
+    /* =========================================================
+       Light Minimalist Studio — 🎬 道具导演台
+    ========================================================= */
+    .director-panel {
+      width: 410px;
+      height: 844px;
+      max-height: calc(100dvh - 32px);
+      background: var(--studio-card);
+      border: 1px solid var(--studio-border);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 18px 46px rgba(37, 37, 35, 0.06);
+    }
+    .dir-head {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--studio-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      gap: 8px;
+    }
+    .dir-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--studio-ink);
+    }
+    .dir-sub {
+      font-size: 11px;
+      color: var(--studio-sage);
+      margin-top: 1px;
+      font-weight: 500;
+    }
+    .dir-head-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--studio-border);
+      background: #FFFFFF;
+      color: var(--studio-ink);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover { background: #F5F5F2; }
+    .btn-sage {
+      background: var(--studio-sage);
+      border-color: var(--studio-sage);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .btn-sage:hover { background: #5D7063; }
+    .btn-pink {
+      background: var(--dy-pink);
+      border-color: var(--dy-pink);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .btn-pink:hover { background: #E7254C; }
+    .btn-block { width: 100%; padding: 8px 12px; }
+
+    /* Global Compact Status Bar Control Row */
+    .dir-global-bar {
+      padding: 8px 14px;
+      background: #FAFAF8;
+      border-bottom: 1px solid var(--studio-border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--studio-muted);
+    }
+    .dir-global-bar input[type="text"] {
+      width: 56px;
+      padding: 3px 6px;
+      border: 1px solid var(--studio-border);
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: var(--studio-ink);
+      font-size: 11.5px;
+      text-align: center;
+    }
+    .dir-global-bar select {
+      padding: 3px 5px;
+      border: 1px solid var(--studio-border);
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: var(--studio-ink);
+      font-size: 11.5px;
+    }
+
+    /* 5-Tab Segmented Switcher */
+    .dir-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 8px 10px;
+      background: #F4F4F0;
+      border-bottom: 1px solid var(--studio-border);
+    }
+    .dir-tab {
+      padding: 7px 2px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--studio-muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      transition: all 0.14s ease;
+    }
+    .dir-tab.active {
+      background: #FFFFFF;
+      color: var(--studio-ink);
+      box-shadow: 0 1px 4px rgba(37, 37, 35, 0.08);
+    }
+
+    .dir-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 13px 20px;
+      background: #FAFAF8;
+      font-size: 12.5px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--studio-border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--studio-ink);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .field { margin-bottom: 8px; }
+    .field:last-child { margin-bottom: 0; }
+    .lbl {
+      display: block;
+      font-size: 11px;
+      color: var(--studio-muted);
+      margin-bottom: 3.5px;
+      font-weight: 500;
+    }
+    .inp, .txt, .sel {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--studio-border);
+      background: #FAFAF8;
+      color: var(--studio-ink);
+      font-size: 12px;
+      outline: none;
+    }
+    .inp:focus, .txt:focus, .sel:focus {
+      border-color: var(--studio-sage);
+      background: #FFFFFF;
+    }
+    .txt { resize: vertical; min-height: 54px; line-height: 1.4; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .note { font-size: 11px; color: var(--studio-muted); line-height: 1.5; }
+
+    /* Prominent Upload Slot */
+    .upload-slot {
+      border: 1.6px dashed var(--studio-sage);
+      background: var(--studio-sage-soft);
+      border-radius: 10px;
+      padding: 11px 10px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: background 0.14s ease;
+    }
+    .upload-slot:hover { background: #E3EAE5; }
+    .upload-slot-main {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--studio-sage);
+    }
+    .upload-slot-sub {
+      font-size: 10.5px;
+      color: var(--studio-muted);
+    }
+    .media-meta-box {
+      margin-top: 7px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: #FAFAF8;
+      border: 1px solid var(--studio-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+    .media-meta-name {
+      font-weight: 600;
+      color: var(--studio-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+    }
+
+    /* Segmented sub-switcher */
+    .seg-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #F0F0EC;
+      padding: 3px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+    }
+    .seg-btn {
+      padding: 6.5px 6px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--studio-muted);
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: #FFFFFF;
+      color: var(--studio-ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Comment CRUD item */
+    .c-edit-card {
+      border: 1px solid var(--studio-border);
+      border-radius: 9px;
+      padding: 8px;
+      margin-bottom: 7px;
+      background: #FAFAF8;
+    }
+    .c-edit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .url-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #FAFAF8;
+      border: 1px solid var(--studio-border);
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+    .url-text {
+      color: var(--studio-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="clean-toast" id="cleanToast">已进入无边框拍摄：连点左上角时间3次 或 按 Ctrl+Shift+E 唤出导演台</div>
+
+  <div class="stage">
+    <!-- Left Centered iPhone Frame -->
+    <div class="phone-stage-slot" id="phoneStageSlot">
+      <div class="phone-frame" id="phoneFrame">
+        <div class="bezel-island"></div>
+        <div class="phone-screen ui-noselect" id="phoneScreen">
+
+          <!-- Global iOS Status Bar -->
+          <div class="ios-status-bar" id="iosStatusBar">
+            <span class="st-clock tabular" id="stClockTap" title="连点3次唤出导演台">14:28</span>
+            <div class="st-right">
+              <div class="st-signal">
+                <span style="height:4px"></span><span style="height:6px"></span><span style="height:8.5px"></span><span style="height:11px"></span>
+              </div>
+              <span class="st-net" id="stNet">5G</span>
+              <div class="st-battery">
+                <div class="st-bat-body">
+                  <div class="st-bat-fill" id="stBatFill" style="width:82%"></div>
+                  <span class="st-bat-num tabular" id="stBatNum">88</span>
+                </div>
+                <div class="st-bat-cap"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== V1: 抖音个人主页 (镜29) ==================== -->
+          <section class="version-view active" id="view-v1">
+            <div class="v1-scroll scroll-hide">
+              <div class="v1-hero">
+                <img class="v1-hero-img" id="v1HeroImg" alt="背景" />
+                <div class="v1-hero-scrim"></div>
+                <div class="v1-hero-bar">
+                  <button class="v1-glass-pill" onclick="phoneToast('添加好友')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2M19 8v6M16 11h6"/>
+                    </svg>
+                    <span>添加好友</span>
+                  </button>
+                  <div class="v1-hero-right">
+                    <button class="v1-glass-pill" onclick="phoneToast('最近新访客')">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <circle cx="9" cy="8" r="3.4"/><path d="M2.5 19a6.5 6.5 0 0113 0M16 10a2.6 2.6 0 100-5.2M15.8 14a5.2 5.2 0 015.7 5"/>
+                      </svg>
+                      <span class="tabular" id="v1Visitors">新访客 18</span>
+                    </button>
+                    <button class="v1-glass-circle" aria-label="搜索">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+                      </svg>
+                    </button>
+                    <button class="v1-glass-circle" aria-label="菜单" onclick="toggleDirectorForce(true)">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="v1-card">
+                <div class="v1-identity">
+                  <div class="v1-avatar-wrap">
+                    <img class="v1-avatar" id="v1AvatarImg" alt="头像" />
+                    <div class="v1-avatar-plus" id="v1AvatarPlus">+</div>
+                  </div>
+                  <div class="v1-id-meta">
+                    <div class="v1-name-row">
+                      <span class="v1-name" id="v1Name">今天见</span>
+                      <span class="v1-name-badge tabular" id="v1NameBadge">5</span>
+                    </div>
+                    <div class="v1-dyid-row" onclick="copyText(state.v1.douyinId, '已复制抖音号')">
+                      <span id="v1DyId">抖音号：jintianjian_xj</span>
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                      </svg>
+                    </div>
+                    <div><span class="v1-ai-pill">创建 AI 形象 ›</span></div>
+                  </div>
+                </div>
+
+                <div class="v1-stats-row">
+                  <div class="v1-stats-left tabular">
+                    <div class="v1-stat"><span class="v1-stat-num" id="v1Likes">3.3万</span><span class="v1-stat-lbl">获赞</span></div>
+                    <div class="v1-stat"><span class="v1-stat-num" id="v1Mutual">42</span><span class="v1-stat-lbl">互关</span></div>
+                    <div class="v1-stat"><span class="v1-stat-num" id="v1Following">186</span><span class="v1-stat-lbl">关注</span></div>
+                    <div class="v1-stat"><span class="v1-stat-num" id="v1Followers">1.6万</span><span class="v1-stat-lbl">粉丝</span></div>
+                  </div>
+                  <button class="v1-edit-btn" onclick="toggleDirectorForce(true)">编辑主页</button>
+                </div>
+
+                <div class="v1-bio" id="v1Bio"></div>
+                <div class="v1-music" id="v1MusicRow">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-2a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <span id="v1Music">回家路上听的歌</span>
+                </div>
+                <div class="v1-tags" id="v1Tags"></div>
+
+                <div class="v1-utils">
+                  <div class="v1-util-item">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9l1.5-5h13L20 9v1a2.5 2.5 0 01-5 0 2.5 2.5 0 01-5 0 2.5 2.5 0 01-5 0V9z"/><path d="M5 12v8h14v-8M9 20v-5h6v5"/></svg>
+                    <span>团购带货</span>
+                  </div>
+                  <div class="v1-util-item">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/><path d="M3 4h2.5l2 11h11l2-8H6.5"/></svg>
+                    <span>我的订单</span>
+                  </div>
+                  <div class="v1-util-item">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.4 2"/></svg>
+                    <span>观看历史</span>
+                  </div>
+                  <div class="v1-util-item">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M15 11h6v4h-6a2 2 0 010-4z"/></svg>
+                    <span>我的钱包</span>
+                  </div>
+                  <div class="v1-util-item">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="3.2"/></svg>
+                    <span>全部功能</span>
+                  </div>
+                </div>
+
+                <div class="v1-tabs">
+                  <div class="v1-tab active">作品<span style="font-size:10px;">▾</span></div>
+                  <div class="v1-tab">日常</div>
+                  <div class="v1-tab">推荐</div>
+                  <div class="v1-tab">收藏</div>
+                  <div class="v1-tab">喜欢</div>
+                </div>
+
+                <div class="v1-private-row">
+                  <div class="v1-private-left">
+                    <div class="v1-private-thumb">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10h-1V7a4 4 0 00-8 0v3H7a2 2 0 00-2 2v8a2 2 0 002 2h10a2 2 0 002-2v-8a2 2 0 00-2-2zm-7-3a2 2 0 014 0v3h-4V7z"/></svg>
+                    </div>
+                    <span>私密作品</span>
+                  </div>
+                  <div class="v1-private-right tabular"><span id="v1PrivateCount">6</span><span>›</span></div>
+                </div>
+
+                <div class="v1-grid" id="v1WorksGrid"></div>
+              </div>
+            </div>
+
+            <nav class="dy-bottom-nav">
+              <div class="dy-nav-item" onclick="switchVersion('v3')">首页</div>
+              <div class="dy-nav-item">
+                <span>朋友</span>
+                <span class="dy-nav-badge tabular" id="v1FriendBadge" style="display:none;">1</span>
+              </div>
+              <div class="dy-nav-item">
+                <div class="dy-plus-light">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>
+                </div>
+              </div>
+              <div class="dy-nav-item">
+                <span>消息</span>
+                <span class="dy-nav-badge tabular" id="v1MsgBadge">99+</span>
+              </div>
+              <div class="dy-nav-item active">我</div>
+            </nav>
+          </section>
+
+          <!-- ==================== V2: 作品数据(2A) & 爷爷视频评论区(2B) ==================== -->
+          <section class="version-view" id="view-v2">
+            <!-- Sub-view 2A: Analytics -->
+            <div class="v2-sub v2a-wrap active" id="v2SubA">
+              <div class="v2a-header">
+                <button style="background:none;border:none;color:#161823;cursor:pointer;display:flex;" onclick="switchVersion('v1')">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span class="v2a-header-title">作品数据</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#161823"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+              </div>
+              <div class="v2a-scroll scroll-hide">
+                <div class="v2a-card">
+                  <div class="v2a-summary">
+                    <img class="v2a-thumb" id="v2ThumbImg" alt="封面" />
+                    <div class="v2a-sum-info">
+                      <div class="v2a-sum-title" id="v2Title"></div>
+                      <div class="v2a-sum-meta" id="v2Meta"></div>
+                      <div class="v2a-live-dot"><span class="pulse-dot"></span>数据实时更新中</div>
+                    </div>
+                  </div>
+                  <div class="v2a-insight" id="v2Insight">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                    <span id="v2InsightText"></span>
+                  </div>
+                </div>
+
+                <div class="v2a-card">
+                  <div class="v2a-card-title">核心数据<span class="v2a-card-sub">每分钟更新</span></div>
+                  <div class="v2a-metrics-grid tabular" id="v2MetricsGrid"></div>
+                </div>
+
+                <div class="v2a-card">
+                  <div class="v2a-card-title">播放质量</div>
+                  <div class="v2a-quality-grid tabular" id="v2QualityGrid"></div>
+                </div>
+
+                <div class="v2a-card">
+                  <div class="v2a-card-title">播放量趋势<span class="v2a-card-sub">近24小时</span></div>
+                  <div id="v2TrendChartWrap"></div>
+                </div>
+
+                <div class="v2a-card">
+                  <div class="v2a-card-title">流量来源</div>
+                  <div id="v2SourcesWrap" class="tabular"></div>
+                </div>
+              </div>
+
+              <div class="v2a-footer">
+                <button class="v2a-btn-play" title="播放视频" onclick="setV2Sub('2b')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8V4z"/></svg>
+                </button>
+                <button class="v2a-btn-comments tabular" id="v2GotoCommentsBtn" onclick="setV2Sub('2b')">查看评论区 (842)</button>
+              </div>
+            </div>
+
+            <!-- Sub-view 2B: Grandpa Dog Video Comments -->
+            <div class="v2-sub" id="v2SubB">
+              <div class="video-bg-stage" id="v2VideoStage" onclick="toggleBgVideoPlay('v2')">
+                <video id="v2BgVideo" playsinline webkit-playsinline loop></video>
+                <img id="v2BgFallback" alt="视频背景" />
+                <div class="video-bg-scrim"></div>
+                <svg class="video-pause-glyph" id="v2PauseGlyph" style="top:17%" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+
+              <div class="comment-sheet" id="v2CommentSheet">
+                <div class="cs-handle"></div>
+                <div class="cs-header">
+                  <button class="cs-back-link" id="v2BackDataBtn" onclick="setV2Sub('2a')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+                    数据
+                  </button>
+                  <span class="cs-title tabular" id="v2CommentCountTitle">842条评论</span>
+                  <div class="cs-header-right">
+                    <button class="cs-close" onclick="setV2Sub('2a')">×</button>
+                  </div>
+                </div>
+                <div class="cs-list scroll-hide" id="v2CommentsList"></div>
+                <div class="cs-input-bar">
+                  <div class="cs-fake-input">
+                    <span>善语结善缘，恶言伤人心</span>
+                    <div class="cs-input-icons">
+                      <span style="font-size:15px;font-weight:600;">@</span>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.4"/><path d="M21 15l-5-5L5 20"/></svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== V3: 他人视角推荐流 (镜55, 消息2) ==================== -->
+          <section class="version-view v3-wrap" id="view-v3">
+            <div class="v3-top-nav">
+              <div class="v3-tabs">
+                <span>同城</span>
+                <span>关注</span>
+                <span>商城</span>
+                <span class="active">推荐</span>
+              </div>
+              <svg class="v3-search-btn" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+              </svg>
+            </div>
+
+            <div class="v3-mute-chip" id="v3MuteChip" onclick="toggleV3Sound(true)">
+              <span>静音中 · 点按开启外放声音</span>
+            </div>
+
+            <div class="v3-feed" id="v3Feed"></div>
+
+            <div class="v3-progress"><div class="v3-progress-fill" id="v3ProgressFill"></div></div>
+
+            <!-- V3 viewer mini comment drawer -->
+            <div class="comment-sheet closed" id="v3CommentSheet" style="height:60%;color:#161823;">
+              <div class="cs-handle"></div>
+              <div class="cs-header">
+                <span class="cs-title tabular" id="v3CommentTitle">评论</span>
+                <div class="cs-header-right"><button class="cs-close" onclick="closeV3Comments()">×</button></div>
+              </div>
+              <div class="cs-list scroll-hide" id="v3CommentsList"></div>
+              <div class="cs-input-bar">
+                <div class="cs-fake-input"><span>善语结善缘，恶言伤人心</span></div>
+              </div>
+            </div>
+
+            <nav class="dy-bottom-nav dark">
+              <div class="dy-nav-item active">首页</div>
+              <div class="dy-nav-item">朋友</div>
+              <div class="dy-nav-item">
+                <div class="dy-plus-dark">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M12 5v14M5 12h14"/></svg>
+                </div>
+              </div>
+              <div class="dy-nav-item">
+                <span>消息</span>
+                <span class="dy-nav-badge tabular" id="v3MsgBadge">2</span>
+              </div>
+              <div class="dy-nav-item" onclick="switchVersion('v1')">我</div>
+            </nav>
+          </section>
+
+          <!-- ==================== V4: 爆雷评论区 (镜84-85) ==================== -->
+          <section class="version-view" id="view-v4">
+            <div class="video-bg-stage" id="v4VideoStage" onclick="toggleBgVideoPlay('v4')">
+              <video id="v4BgVideo" playsinline webkit-playsinline loop></video>
+              <img id="v4BgFallback" alt="爆雷背景" />
+              <div class="video-bg-scrim"></div>
+              <svg class="video-pause-glyph" id="v4PauseGlyph" style="top:15%" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+
+            <button class="v4-reopen-btn" id="v4ReopenBtn" onclick="toggleV4Drawer(true)">展开评论区</button>
+
+            <div class="comment-sheet" id="v4CommentSheet" style="height:70%;">
+              <div class="cs-handle"></div>
+              <div class="cs-header">
+                <span class="cs-title tabular" id="v4CommentCountTitle">2,841条评论</span>
+                <div class="cs-header-right">
+                  <span class="cs-sort-pill" id="v4SortPill">热度</span>
+                  <button class="cs-close" onclick="toggleV4Drawer(false)">×</button>
+                </div>
+              </div>
+              <div class="cs-list scroll-hide" id="v4CommentsList"></div>
+              <div class="cs-input-bar">
+                <div class="cs-fake-input">
+                  <span>善语结善缘，恶言伤人心</span>
+                  <div class="cs-input-icons">
+                    <span style="font-size:15px;font-weight:600;">@</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.4"/><path d="M21 15l-5-5L5 20"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="phone-toast" id="phoneToast"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Docked Light-Studio Director Panel -->
+    <aside class="director-panel" id="directorPanel">
+      <div class="dir-head">
+        <div>
+          <div class="dir-title">🎬 道具导演台</div>
+          <div class="dir-sub" id="dirSaveHint">✓ 已自动保存至本地浏览器</div>
+        </div>
+        <div class="dir-head-btns">
+          <button class="btn btn-sage" onclick="enterCleanMode()">无边框拍摄 (F)</button>
+          <button class="btn" onclick="toggleDirectorForce(false)">收起</button>
+        </div>
+      </div>
+
+      <!-- Global iOS Status Bar Controls -->
+      <div class="dir-global-bar">
+        <span>状态栏</span>
+        <input type="text" id="gTime" value="14:28" oninput="updateGlobal('time', this.value)" />
+        <select id="gNet" onchange="updateGlobal('net', this.value)">
+          <option value="5G">5G</option>
+          <option value="4G">4G</option>
+        </select>
+        <input type="text" id="gBat" value="88" style="width:42px" oninput="updateGlobal('battery', this.value)" title="电量%" />
+        <label style="display:inline-flex;align-items:center;gap:4px;margin-left:auto;cursor:pointer;">
+          <input type="checkbox" id="gShowBar" checked onchange="updateGlobal('showStatusBar', this.checked)" />
+          <span>显示</span>
+        </label>
+      </div>
+
+      <!-- 4 Storyboard Versions + Export/Deploy -->
+      <div class="dir-tabs">
+        <button class="dir-tab active" data-tab="v1" onclick="switchDirTab('v1')">V1 主页<br><span style="font-weight:400;font-size:10px;">镜29</span></button>
+        <button class="dir-tab" data-tab="v2" onclick="switchDirTab('v2')">V2 数据/暖评<br><span style="font-weight:400;font-size:10px;">镜44-45</span></button>
+        <button class="dir-tab" data-tab="v3" onclick="switchDirTab('v3')">V3 他人视角<br><span style="font-weight:400;font-size:10px;">镜55</span></button>
+        <button class="dir-tab" data-tab="v4" onclick="switchDirTab('v4')">V4 爆雷评论<br><span style="font-weight:400;font-size:10px;">镜84-85</span></button>
+        <button class="dir-tab" data-tab="export" onclick="switchDirTab('export')">导出/部署<br><span style="font-weight:400;font-size:10px;">GitHub</span></button>
+      </div>
+
+      <div class="dir-body scroll-hide" id="dirBody"></div>
+    </aside>
+  </div>
+
+  <script>
+    /* =========================================================
+       Inline Filmic SVG Artwork (Zero External Broken URLs)
+    ========================================================= */
+    const svgUri = (svg) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+
+    const ART = {
+      heroBanner: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 220"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8FA193"/><stop offset="55%" stop-color="#6B7F71"/><stop offset="100%" stop-color="#4A5A4F"/></linearGradient><radialGradient id="s" cx="72%" cy="28%" r="48%"><stop offset="0%" stop-color="#F6EBD4" stop-opacity="0.72"/><stop offset="100%" stop-color="#F6EBD4" stop-opacity="0"/></radialGradient></defs><rect width="390" height="220" fill="url(#g)"/><rect width="390" height="220" fill="url(#s)"/><path d="M0 158 Q95 130 190 154 T390 142 L390 220 L0 220Z" fill="#3E4C42" opacity="0.55"/><circle cx="310" cy="64" r="30" fill="#F9F2DF" opacity="0.48"/><path d="M52 190 Q60 120 82 95 Q76 135 66 190Z" fill="#2F3B33" opacity="0.42"/><path d="M88 190 Q108 135 128 118 Q112 152 100 190Z" fill="#2F3B33" opacity="0.32"/></svg>`),
+      avatarJtj: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" fill="#ECEBE4"/><circle cx="90" cy="90" r="88" fill="#E3E6E0"/><circle cx="90" cy="69" r="30" fill="#C9BEB1"/><path d="M36 168 C44 118 136 118 144 168Z" fill="#6B7F71"/><path d="M60 66 C60 32 120 32 120 66 C116 48 64 48 60 66Z" fill="#3C3935"/><circle cx="136" cy="48" r="14" fill="#F5E6C8" opacity="0.8"/></svg>`),
+      avatarOther: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" fill="#E7DED2"/><circle cx="90" cy="98" r="46" fill="#C79258"/><ellipse cx="90" cy="92" rx="34" ry="12" fill="#F2E4CE"/><path d="M60 88 C68 62 112 62 120 88" fill="none" stroke="#8C5F35" stroke-width="5"/></svg>`),
+      draft: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D7DBD8"/><stop offset="100%" stop-color="#8A968F"/></linearGradient></defs><rect width="300" height="400" fill="url(#g)"/><rect x="34" y="128" width="232" height="148" rx="12" fill="#F4F4F0" opacity="0.65"/><rect x="52" y="152" width="120" height="10" rx="5" fill="#7D8881" opacity="0.5"/><rect x="52" y="176" width="176" height="8" rx="4" fill="#9AA49E" opacity="0.45"/><rect x="52" y="218" width="196" height="28" rx="6" fill="#6B7F71" opacity="0.35"/></svg>`),
+      vlogDay: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F2ECE0"/><stop offset="100%" stop-color="#C8BFA8"/></linearGradient></defs><rect width="300" height="400" fill="url(#g)"/><rect x="40" y="64" width="126" height="210" rx="6" fill="#FFFDF7" opacity="0.72"/><rect x="190" y="220" width="68" height="72" rx="10" fill="#8C7A65" opacity="0.58"/><circle cx="224" cy="186" r="24" fill="#7D9182" opacity="0.65"/></svg>`),
+      makeup: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F4E9E3"/><stop offset="100%" stop-color="#D7BFA9"/></linearGradient></defs><rect width="300" height="400" fill="url(#g)"/><circle cx="150" cy="150" r="64" fill="#FFFBF8" opacity="0.65"/><rect x="118" y="246" width="64" height="82" rx="14" fill="#C49A8E" opacity="0.58"/></svg>`),
+      yoga: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DCE4DE"/><stop offset="100%" stop-color="#9EB0A3"/></linearGradient></defs><rect width="300" height="400" fill="url(#g)"/><rect x="36" y="290" width="228" height="16" rx="8" fill="#5D7063" opacity="0.6"/><circle cx="150" cy="166" r="30" fill="#FAF6EE" opacity="0.72"/><path d="M110 286 L150 202 L190 286Z" fill="#6B7F71" opacity="0.45"/></svg>`),
+      lateNight: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2D353C"/><stop offset="100%" stop-color="#5B6770"/></linearGradient></defs><rect width="300" height="400" fill="url(#g)"/><rect x="44" y="180" width="212" height="128" rx="10" fill="#E8E4D8" opacity="0.18"/><circle cx="232" cy="96" r="34" fill="#F6DFB0" opacity="0.45"/><rect x="64" y="210" width="140" height="10" rx="5" fill="#F4EFE2" opacity="0.4"/></svg>`),
+      cafe: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#B9C4C9"/><stop offset="100%" stop-color="#7F8C91"/></linearGradient></defs><rect width="300" height="400" fill="url(#g)"/><line x1="60" y1="0" x2="36" y2="400" stroke="#fff" stroke-opacity="0.22" stroke-width="1.5"/><line x1="170" y1="0" x2="146" y2="400" stroke="#fff" stroke-opacity="0.18" stroke-width="1.5"/><rect x="92" y="236" width="116" height="86" rx="18" fill="#EFEAE0" opacity="0.72"/></svg>`),
+      courtyardDog: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8FA295"/><stop offset="48%" stop-color="#C9D0C6"/><stop offset="100%" stop-color="#5B6155"/></linearGradient><radialGradient id="sun" cx="76%" cy="18%" r="40%"><stop offset="0%" stop-color="#FFF2D6" stop-opacity="0.78"/><stop offset="100%" stop-color="#FFF2D6" stop-opacity="0"/></radialGradient></defs><rect width="390" height="844" fill="url(#sky)"/><rect width="390" height="844" fill="url(#sun)"/><rect x="0" y="540" width="390" height="304" fill="#4E5146" opacity="0.65"/><circle cx="110" cy="240" r="88" fill="#6B7F71" opacity="0.45"/><circle cx="290" cy="210" r="74" fill="#7C8E7D" opacity="0.42"/><rect x="136" y="420" width="118" height="90" rx="14" fill="#B67C5E" opacity="0.78"/><ellipse cx="195" cy="400" rx="68" ry="30" fill="#5D7462" opacity="0.82"/><text x="195" y="168" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="600" opacity="0.78" font-family="PingFang SC, sans-serif">周爷爷院坝 · 护花实录（可在右侧传视频）</text></svg>`),
+      cactus: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5E7364"/><stop offset="52%" stop-color="#8FA494"/><stop offset="100%" stop-color="#333F36"/></linearGradient></defs><rect width="390" height="844" fill="url(#bg)"/><rect x="148" y="250" width="94" height="230" rx="46" fill="#4D6E55"/><rect x="92" y="320" width="44" height="98" rx="22" fill="#4D6E55"/><rect x="122" y="378" width="42" height="34" rx="14" fill="#4D6E55"/><rect x="252" y="294" width="42" height="96" rx="21" fill="#4D6E55"/><rect x="226" y="352" width="42" height="32" rx="14" fill="#4D6E55"/><polygon points="122,470 268,470 246,590 144,590" fill="#B97D5E"/><text x="195" y="182" text-anchor="middle" fill="#FFFDF8" font-size="16" font-weight="600" opacity="0.82" font-family="PingFang SC, sans-serif">“少给仙人掌浇水，人家不爱喝水”</text></svg>`),
+      herbalSoup: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#705843"/><stop offset="50%" stop-color="#A88662"/><stop offset="100%" stop-color="#3E2F23"/></linearGradient><radialGradient id="bowl" cx="50%" cy="54%" r="36%"><stop offset="0%" stop-color="#F2D7A8"/><stop offset="100%" stop-color="#B07A45"/></radialGradient></defs><rect width="390" height="844" fill="url(#bg)"/><circle cx="195" cy="456" r="118" fill="#EFE8DC" opacity="0.9"/><circle cx="195" cy="456" r="96" fill="url(#bowl)"/><ellipse cx="164" cy="436" rx="20" ry="12" fill="#B93B32" opacity="0.82"/><ellipse cx="222" cy="472" rx="18" ry="11" fill="#B93B32" opacity="0.82"/><ellipse cx="198" cy="422" rx="15" ry="10" fill="#FBF7EE" opacity="0.9"/><ellipse cx="168" cy="482" rx="14" ry="10" fill="#FBF7EE" opacity="0.86"/><text x="195" y="182" text-anchor="middle" fill="#FFF8EE" font-size="16" font-weight="600" opacity="0.84" font-family="PingFang SC, sans-serif">养生药膳 · 百合红枣莲子汤</text></svg>`),
+      v4Bg: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3A423C"/><stop offset="35%" stop-color="#5B6359"/><stop offset="100%" stop-color="#1E211E"/></linearGradient></defs><rect width="390" height="844" fill="url(#bg)"/><circle cx="290" cy="110" r="68" fill="#E6D9BF" opacity="0.22"/><rect x="115" y="160" width="160" height="104" rx="16" fill="#2A302B" opacity="0.5"/><text x="195" y="128" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="500" opacity="0.68" font-family="PingFang SC, sans-serif">预留顶部露出区域 · 可上传提前拍好的视频</text></svg>`)
+    };
+
+    const AVATAR_COLORS = ["#7F9485", "#9B8A79", "#7C8FA0", "#B0857C", "#8E8AA3", "#739391", "#A8906D", "#8A7B8F"];
+
+    /* =========================================================
+       IndexedDB (JintianjianDouyinPropDB) for Videos & Images
+    ========================================================= */
+    const DB_NAME = "JintianjianDouyinPropDB";
+    const DB_STORE = "media";
+    let idb = null;
+    const objUrls = {}; // key -> objectURL
+
+    function openDB() {
+      if (idb) return Promise.resolve(idb);
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE, { keyPath: "key" });
+          }
+        };
+        req.onsuccess = (e) => { idb = e.target.result; resolve(idb); };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function mediaPut(key, record) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).put({ key, ...record });
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function mediaDel(key) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).delete(key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function mediaGetAll() {
+      const db = await openDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(DB_STORE, "readonly");
+        const req = tx.objectStore(DB_STORE).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      });
+    }
+
+    async function mediaClearAll() {
+      const db = await openDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    }
+
+    const mediaMeta = {}; // key -> { name, size, posterDataUrl }
+
+    async function hydrateMedia() {
+      try {
+        const all = await mediaGetAll();
+        all.forEach((rec) => {
+          if (objUrls[rec.key]) URL.revokeObjectURL(objUrls[rec.key]);
+          if (rec.blob) objUrls[rec.key] = URL.createObjectURL(rec.blob);
+          mediaMeta[rec.key] = { name: rec.name || "", size: rec.size || 0, posterDataUrl: rec.posterDataUrl || "" };
+        });
+      } catch (e) {
+        console.warn("IndexedDB hydrate skipped", e);
+      }
+    }
+
+    function extractFirstFrame(file) {
+      return new Promise((resolve) => {
+        const url = URL.createObjectURL(file);
+        const v = document.createElement("video");
+        v.muted = true;
+        v.playsInline = true;
+        v.preload = "auto";
+        v.src = url;
+        const done = (dataUrl) => {
+          URL.revokeObjectURL(url);
+          resolve(dataUrl);
+        };
+        v.onloadeddata = () => {
+          v.currentTime = Math.min(0.15, (v.duration || 1) * 0.05);
+        };
+        v.onseeked = () => {
+          try {
+            const c = document.createElement("canvas");
+            const scale = Math.min(1, 540 / (v.videoWidth || 540));
+            c.width = Math.round((v.videoWidth || 540) * scale);
+            c.height = Math.round((v.videoHeight || 960) * scale);
+            c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+            done(c.toDataURL("image/jpeg", 0.8));
+          } catch (err) {
+            done("");
+          }
+        };
+        v.onerror = () => done("");
+      });
+    }
+
+    async function saveLocalVideo(key, file) {
+      if (!file) return;
+      phoneToast("正在读取视频与首帧...");
+      const posterDataUrl = await extractFirstFrame(file);
+      await mediaPut(key, { blob: file, name: file.name, size: file.size, posterDataUrl });
+      if (objUrls[key]) URL.revokeObjectURL(objUrls[key]);
+      objUrls[key] = URL.createObjectURL(file);
+      mediaMeta[key] = { name: file.name, size: file.size, posterDataUrl };
+      renderActiveVersion();
+      renderDirector();
+      phoneToast("视频已保存至本地");
+    }
+
+    async function saveLocalImage(key, file) {
+      if (!file) return;
+      await mediaPut(key, { blob: file, name: file.name, size: file.size, posterDataUrl: "" });
+      if (objUrls[key]) URL.revokeObjectURL(objUrls[key]);
+      objUrls[key] = URL.createObjectURL(file);
+      mediaMeta[key] = { name: file.name, size: file.size, posterDataUrl: "" };
+      renderActiveVersion();
+      renderDirector();
+      phoneToast("图片已更新");
+    }
+
+    async function removeLocalMedia(key) {
+      await mediaDel(key);
+      if (objUrls[key]) { URL.revokeObjectURL(objUrls[key]); delete objUrls[key]; }
+      delete mediaMeta[key];
+      renderActiveVersion();
+      renderDirector();
+      phoneToast("已清除本地文件");
+    }
+
+    function fmtBytes(b) {
+      if (!b) return "0 B";
+      return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.round(b / 1024) + " KB";
+    }
+
+    /* =========================================================
+       Default State (Strictly Tailored to Shooting List V1-V4)
+    ========================================================= */
+    const STORAGE_KEY = "jintianjian_douyin_prop_v1";
+
+    const DEFAULT_STATE = {
+      global: {
+        time: "14:28",
+        net: "5G",
+        battery: "88",
+        showStatusBar: true
+      },
+      v1: {
+        nickname: "今天见",
+        douyinId: "jintianjian_xj",
+        visitors: "18",
+        likes: "3.3万",
+        mutual: "42",
+        following: "186",
+        followers: "1.6万",
+        bio: "全职记录生活｜把普通的日子拍下来\n偶尔回家，多半在赶稿\n合作私信：jtj_work@163.com",
+        music: "回家路上听的歌",
+        showMusic: true,
+        tags: "四川·成都, 女·24岁",
+        showAvatarPlus: true,
+        nameBadge: "5",
+        showNameBadge: false,
+        privateCount: "6",
+        draftCount: "2",
+        msgBadge: "99+",
+        friendBadge: "",
+        works: [
+          { id: "w_draft", isDraft: true, pinned: false, title: "草稿箱", views: "", coverKey: "v1_w_draft", defaultArt: "draft" },
+          { id: "w_1", isDraft: false, pinned: true, title: "全职自媒体博主的一天", views: "6.2万", coverKey: "v1_w_1", defaultArt: "vlogDay" },
+          { id: "w_2", isDraft: false, pinned: false, title: "10分钟早八伪素颜妆教", views: "1.1万", coverKey: "v1_w_2", defaultArt: "makeup" },
+          { id: "w_3", isDraft: false, pinned: false, title: "居家瑜伽拉伸｜晚饭前动一动", views: "1.4万", coverKey: "v1_w_3", defaultArt: "yoga" },
+          { id: "w_4", isDraft: false, pinned: false, title: "独居第412天，凌晨两点还在改最后一版脚本", views: "1.8万", coverKey: "v1_w_4", defaultArt: "lateNight" },
+          { id: "w_5", isDraft: false, pinned: false, title: "成都雨天咖啡馆剪片｜甲方的第5版修改意见", views: "8,420", coverKey: "v1_w_5", defaultArt: "cafe" }
+        ]
+      },
+      v2: {
+        subView: "2a", // '2a' | '2b'
+        title: "周爷爷护花实录｜本来想好好介绍花结果……",
+        meta: "昨天 18:24 · 00:58 · 公开",
+        insight: "表现超过 96% 同类作品，流量持续上升中",
+        metrics: {
+          plays: "18.4万", playsSub: "↑ +2.3万",
+          likes: "1.18万", likesSub: "点赞率 6.4%",
+          comments: "842", commentsSub: "互动飙升",
+          shares: "3,264", sharesSub: "↑ 超均值",
+          collects: "2,190", collectsSub: "收藏率 1.2%",
+          newFans: "+1,482", newFansSub: "转粉率 0.8%"
+        },
+        quality: {
+          finish: "38.6%",
+          avgSec: "34.2s",
+          sec5: "68.4%",
+          skip2: "16.3%"
+        },
+        sources: [
+          { label: "推荐页", pct: 78 },
+          { label: "关注页", pct: 12 },
+          { label: "搜索", pct: 6 },
+          { label: "个人主页", pct: 4 }
+        ],
+        videoUrl: "", // relative path from config.json if deployed
+        drawerHeight: 68,
+        showBackDataBtn: true,
+        muted: true,
+        comments: [
+          { id: "v2c1", user: "山野小梨", text: "哈哈哈哈哈哈", likes: 3126, time: "1小时前", ip: "四川", liked: false },
+          { id: "v2c2", user: "晚风折耳", text: "哎呀想我爷爷了", likes: 2480, time: "2小时前", ip: "广东", liked: false },
+          { id: "v2c3", user: "橘子汽水", text: "好可爱呀", likes: 1912, time: "55分钟前", ip: "浙江", liked: false },
+          { id: "v2c4", user: "一颗脆桃", text: "未见其狗只闻狗尾气", likes: 1654, time: "1小时前", ip: "重庆", liked: false },
+          { id: "v2c5", user: "小禾苗", text: "爷爷抱花盆那一下真的又急又憨，笑死我了", likes: 1208, time: "40分钟前", ip: "上海", liked: false },
+          { id: "v2c6", user: "林知了", text: "这种慢节奏好舒服，更新太少啦今天见", likes: 896, time: "3小时前", ip: "四川", liked: false },
+          { id: "v2c7", user: "一颗小丸子", text: "院子打理得真好，看得我也想回老家了", likes: 742, time: "28分钟前", ip: "北京", liked: false },
+          { id: "v2c8", user: "momo", text: "爷爷最后挠头尴尬笑那个眼神太真诚了", likes: 615, time: "22分钟前", ip: "湖北", liked: false },
+          { id: "v2c9", user: "木易杨", text: "蹲一个花开的后续！", likes: 498, time: "18分钟前", ip: "江苏", liked: false },
+          { id: "v2c10", user: "阿川", text: "追狗保护花盆的背影我看了五遍哈哈哈", likes: 326, time: "12分钟前", ip: "四川", liked: false }
+        ]
+      },
+      v3: {
+        activeIndex: 0,
+        msgBadge: "2",
+        muted: false,
+        videos: [
+          {
+            id: "v3_1",
+            mediaKey: "v3_video_1",
+            avatarKey: "v1_avatar",
+            defaultAvatar: "avatarJtj",
+            defaultArt: "cactus",
+            videoUrl: "",
+            author: "今天见",
+            followed: false,
+            caption: "这个花一定要少晒太阳，人家不想晒黑，就像要少给仙人掌浇水一样，人家天生不爱喝水🌵 #周爷爷的种花小课堂 #记录生活",
+            music: "今天见创作的原声 - 今天见",
+            likes: "5,620",
+            liked: false,
+            comments: "418",
+            stars: "1,204",
+            starred: false,
+            shares: "685",
+            commentItems: [
+              { user: "阿屿", text: "爷爷语气好可爱啊哈哈哈", likes: 128, time: "1小时前", ip: "四川" },
+              { user: "早点睡", text: "我家阳台的仙人掌都被我浇死了", likes: 94, time: "42分钟前", ip: "浙江" },
+              { user: "青提乌龙", text: "学到了，少浇水少晒太阳！", likes: 52, time: "25分钟前", ip: "广东" }
+            ]
+          },
+          {
+            id: "v3_2",
+            mediaKey: "v3_video_2",
+            avatarKey: "v3_avatar_2",
+            defaultAvatar: "avatarOther",
+            defaultArt: "herbalSoup",
+            videoUrl: "",
+            author: "慢食养身志",
+            followed: false,
+            caption: "经常熬夜加班？养生药膳大分享来啦！百合、红枣、莲子这么炖才润燥安神，赶快收藏起来煮给家人喝🥣 #养生食谱 #熬夜党必备 #药膳汤",
+            music: "慢食养身志创作的原声 - 慢食养身志",
+            likes: "2.4万",
+            liked: false,
+            comments: "1,306",
+            stars: "1.9万",
+            starred: false,
+            shares: "4,820",
+            commentItems: [
+              { user: "今天也不熬夜", text: "马上收藏！这周就炖给妈妈喝", likes: 412, time: "2小时前", ip: "上海" },
+              { user: "林知", text: "百合和红枣放一起真的特别润", likes: 263, time: "1小时前", ip: "江苏" },
+              { user: "苏木", text: "莲子要不要去芯呀？", likes: 118, time: "35分钟前", ip: "北京" }
+            ]
+          }
+        ]
+      },
+      v4: {
+        totalCount: 2841,
+        sortLabel: "热度",
+        exposedPct: 30, // top exposed video height % (15 - 50)
+        hideStatusBar: false,
+        hideCornerBadge: false,
+        muted: true,
+        videoUrl: "",
+        surgeSpeedMs: 900,
+        comments: [
+          { id: "v4c1", user: "晚风折耳", text: "好感人啊", likes: 4120, time: "2小时前", ip: "广东", liked: false, replies: [] },
+          {
+            id: "v4c2", user: "今天也不想上班", text: "绝对摆拍", likes: 3286, time: "52分钟前", ip: "浙江", liked: false,
+            replies: [
+              { user: "小禾苗", text: "别说这么难听吧", likes: 618, time: "36分钟前", ip: "四川" },
+              { user: "momo", text: "前面哪来的圣母？", likes: 1043, time: "29分钟前", ip: "江苏" }
+            ]
+          },
+          { id: "v4c3", user: "一颗脆桃", text: "博主真的挺过分的 消费老爷子", likes: 2894, time: "40分钟前", ip: "上海", liked: false, replies: [] },
+          { id: "v4c4", user: "街角吃面小陈", text: "这个老爷子我认识的，姓周，就住我家边边上", likes: 2512, time: "1小时前", ip: "四川", liked: false, replies: [] },
+          { id: "v4c5", user: "清醒一点", text: "深情人设", likes: 2107, time: "33分钟前", ip: "北京", liked: false, replies: [] },
+          { id: "v4c6", user: "汽水加冰", text: "这博主太过分了啥都往外发我感觉人家根本不愿意", likes: 1735, time: "25分钟前", ip: "重庆", liked: false, replies: [] },
+          { id: "v4c7", user: "阿川", text: "涉及到个人隐私了吧", likes: 1462, time: "48分钟前", ip: "湖北", liked: false, replies: [] },
+          { id: "v4c8", user: "橘子汽水", text: "这老头子怎么也跟着炒作", likes: 1289, time: "19分钟前", ip: "山东", liked: false, replies: [] },
+          { id: "v4c9", user: "路过的风", text: "想我爷爷奶奶了", likes: 946, time: "3小时前", ip: "福建", liked: false, replies: [] },
+          { id: "v4c10", user: "无语子99", text: "早觉得这老头很烦了", likes: 782, time: "16分钟前", ip: "湖南", liked: false, replies: [] },
+          { id: "v4c11", user: "山月不知心", text: "从前车马很慢", likes: 524, time: "2小时前", ip: "云南", liked: false, replies: [] },
+          { id: "v4c12", user: "用户738291", text: "666", likes: 119, time: "11分钟前", ip: "河南", liked: false, replies: [] }
+        ]
+      }
+    };
+
+    let state = structuredClone(DEFAULT_STATE);
+    let currentVersion = "v1"; // 'v1'|'v2'|'v3'|'v4'
+    let currentDirTab = "v1";  // 'v1'|'v2'|'v3'|'v4'|'export'
+    let surgeTimer = null;
+    let surgeRunning = false;
+    let surgeVisibleComments = null; // null = show all state.v4.comments
+    let surgeDisplayCount = null;
+
+    /* =========================================================
+       Initialization & URL Parameter Routing
+    ========================================================= */
+    async function init() {
+      // Load optional config.json if deployed on GitHub Pages
+      try {
+        const res = await fetch("./config.json", { cache: "no-store" });
+        if (res.ok) {
+          const cfg = await res.json();
+          if (cfg && cfg.v1 && cfg.v2 && cfg.v3 && cfg.v4) {
+            state = mergeDeep(structuredClone(DEFAULT_STATE), cfg);
+          }
+        }
+      } catch (_) {}
+
+      // Load localStorage edits
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved && saved.v1) state = mergeDeep(structuredClone(DEFAULT_STATE), saved);
+        }
+      } catch (_) {}
+
+      await hydrateMedia();
+
+      // URL params
+      const params = new URLSearchParams(location.search);
+      const pv = (params.get("v") || "").toLowerCase();
+      if (["v1", "v2", "v3", "v4"].includes(pv)) {
+        currentVersion = pv;
+        currentDirTab = pv;
+      }
+      if (params.get("clean") === "1") {
+        document.body.classList.add("clean-mode");
+        showCleanToast();
+      }
+
+      syncGlobalInputs();
+      applyVersionVisibility();
+      renderActiveVersion();
+      renderDirector();
+      fitPhoneToViewport();
+      bindEvents();
+    }
+
+    function mergeDeep(target, source) {
+      if (!source || typeof source !== "object") return target;
+      for (const k of Object.keys(source)) {
+        if (Array.isArray(source[k])) target[k] = source[k];
+        else if (source[k] && typeof source[k] === "object") target[k] = mergeDeep(target[k] || {}, source[k]);
+        else target[k] = source[k];
+      }
+      return target;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const hint = document.getElementById("dirSaveHint");
+        if (hint) hint.textContent = "✓ 已自动保存至本地浏览器";
+      } catch (_) {}
+    }
+
+    function fitPhoneToViewport() {
+      const frame = document.getElementById("phoneFrame");
+      if (!frame || document.body.classList.contains("clean-mode") || window.innerWidth <= 860) {
+        frame.style.transform = "";
+        return;
+      }
+      const slot = document.getElementById("phoneStageSlot");
+      const availH = slot.clientHeight - 28;
+      const availW = slot.clientWidth - 20;
+      const scale = Math.min(1, availH / 844, availW / 390);
+      frame.style.transform = `scale(${scale.toFixed(4)})`;
+    }
+
+    /* =========================================================
+       Version Switching & Status Bar
+    ========================================================= */
+    function switchVersion(v) {
+      if (!["v1", "v2", "v3", "v4"].includes(v)) return;
+      stopSurge();
+      pauseAllVideos();
+      currentVersion = v;
+      currentDirTab = v;
+      applyVersionVisibility();
+      renderActiveVersion();
+      renderDirector();
+    }
+
+    function switchDirTab(tab) {
+      currentDirTab = tab;
+      if (["v1", "v2", "v3", "v4"].includes(tab) && tab !== currentVersion) {
+        stopSurge();
+        pauseAllVideos();
+        currentVersion = tab;
+        applyVersionVisibility();
+        renderActiveVersion();
+      }
+      document.querySelectorAll(".dir-tab").forEach((el) => {
+        el.classList.toggle("active", el.dataset.tab === tab);
+      });
+      renderDirector();
+    }
+
+    function applyVersionVisibility() {
+      ["v1", "v2", "v3", "v4"].forEach((v) => {
+        document.getElementById("view-" + v).classList.toggle("active", v === currentVersion);
+      });
+      document.querySelectorAll(".dir-tab").forEach((el) => {
+        el.classList.toggle("active", el.dataset.tab === currentDirTab);
+      });
+      updateStatusBar();
+    }
+
+    function updateStatusBar() {
+      const bar = document.getElementById("iosStatusBar");
+      const isDarkText = currentVersion === "v2" && state.v2.subView === "2a";
+      const hideV4 = currentVersion === "v4" && state.v4.hideStatusBar;
+      bar.classList.toggle("dark", isDarkText);
+      bar.classList.toggle("hidden", !state.global.showStatusBar || hideV4);
+      document.getElementById("stClockTap").textContent = state.global.time || "14:28";
+      document.getElementById("stNet").textContent = state.global.net || "5G";
+      const bat = Math.max(1, Math.min(100, parseInt(state.global.battery || "88", 10) || 88));
+      document.getElementById("stBatNum").textContent = bat;
+      document.getElementById("stBatFill").style.width = Math.round(bat * 0.92) + "%";
+    }
+
+    function syncGlobalInputs() {
+      document.getElementById("gTime").value = state.global.time;
+      document.getElementById("gNet").value = state.global.net;
+      document.getElementById("gBat").value = state.global.battery;
+      document.getElementById("gShowBar").checked = !!state.global.showStatusBar;
+    }
+
+    function updateGlobal(k, val) {
+      state.global[k] = val;
+      updateStatusBar();
+      saveState();
+    }
+
+    function renderActiveVersion() {
+      updateStatusBar();
+      if (currentVersion === "v1") renderV1();
+      else if (currentVersion === "v2") renderV2();
+      else if (currentVersion === "v3") renderV3();
+      else if (currentVersion === "v4") renderV4();
+    }
+
+    function pauseAllVideos() {
+      document.querySelectorAll("video").forEach((v) => { try { v.pause(); } catch (_) {} });
+    }
+
+    /* =========================================================
+       V1 Render
+    ========================================================= */
+    function renderV1() {
+      const p = state.v1;
+      document.getElementById("v1HeroImg").src = objUrls["v1_hero"] || ART.heroBanner;
+      document.getElementById("v1AvatarImg").src = objUrls["v1_avatar"] || ART.avatarJtj;
+      document.getElementById("v1AvatarPlus").classList.toggle("hidden", !p.showAvatarPlus);
+      document.getElementById("v1Name").textContent = p.nickname;
+      const nb = document.getElementById("v1NameBadge");
+      nb.textContent = p.nameBadge;
+      nb.classList.toggle("hidden", !p.showNameBadge || !p.nameBadge);
+      document.getElementById("v1DyId").textContent = "抖音号：" + p.douyinId;
+      document.getElementById("v1Visitors").textContent = "新访客 " + p.visitors;
+      document.getElementById("v1Likes").textContent = p.likes;
+      document.getElementById("v1Mutual").textContent = p.mutual;
+      document.getElementById("v1Following").textContent = p.following;
+      document.getElementById("v1Followers").textContent = p.followers;
+      document.getElementById("v1Bio").textContent = p.bio;
+      document.getElementById("v1MusicRow").classList.toggle("hidden", !p.showMusic || !p.music.trim());
+      document.getElementById("v1Music").textContent = p.music;
+
+      const tagsEl = document.getElementById("v1Tags");
+      tagsEl.innerHTML = (p.tags || "").split(/[,，]/).map((s) => s.trim()).filter(Boolean)
+        .map((t) => `<span class="v1-tag">${esc(t)}</span>`).join("");
+
+      document.getElementById("v1PrivateCount").textContent = p.privateCount;
+
+      const fb = document.getElementById("v1FriendBadge");
+      fb.textContent = p.friendBadge;
+      fb.style.display = p.friendBadge ? "inline-flex" : "none";
+
+      const mb = document.getElementById("v1MsgBadge");
+      mb.textContent = p.msgBadge;
+      mb.classList.toggle("hidden", !String(p.msgBadge || "").trim());
+
+      document.getElementById("v1WorksGrid").innerHTML = p.works.map((w) => {
+        const src = objUrls[w.coverKey] || ART[w.defaultArt] || ART.vlogDay;
+        if (w.isDraft) {
+          return `
+            <div class="v1-cell" onclick="phoneToast('草稿箱·${esc(p.draftCount)}')">
+              <img src="${src}" alt="草稿箱" />
+              <div class="v1-cell-scrim"></div>
+              <div class="v1-badge-draft">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+                草稿箱·${esc(p.draftCount)}
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="v1-cell" onclick="phoneToast('${esc(w.title)}')">
+            <img src="${src}" alt="${esc(w.title)}" />
+            <div class="v1-cell-scrim"></div>
+            ${w.pinned ? `<div class="v1-badge-pin">置顶</div>` : ""}
+            <div class="v1-cell-title">${esc(w.title)}</div>
+            <div class="v1-cell-views tabular">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 4l14 8-14 8V4z"/></svg>
+              <span>${esc(w.views)}</span>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    /* =========================================================
+       V2 Render (2A Analytics + 2B Warm Comments)
+    ========================================================= */
+    function setV2Sub(sub) {
+      state.v2.subView = sub;
+      document.getElementById("v2SubA").classList.toggle("active", sub === "2a");
+      document.getElementById("v2SubB").classList.toggle("active", sub === "2b");
+      updateStatusBar();
+      const vid = document.getElementById("v2BgVideo");
+      if (sub === "2b") {
+        const vSrc = objUrls["v2_video"] || state.v2.videoUrl;
+        if (vSrc && vid) { vid.muted = !!state.v2.muted; vid.play().catch(() => {}); }
+      } else if (vid) {
+        vid.pause();
+      }
+      saveState();
+      if (currentDirTab === "v2") renderDirector();
+    }
+
+    function renderV2() {
+      const d = state.v2;
+      document.getElementById("v2SubA").classList.toggle("active", d.subView === "2a");
+      document.getElementById("v2SubB").classList.toggle("active", d.subView === "2b");
+
+      const poster = objUrls["v2_cover"] || (mediaMeta["v2_video"] && mediaMeta["v2_video"].posterDataUrl) || ART.courtyardDog;
+      document.getElementById("v2ThumbImg").src = poster;
+      document.getElementById("v2Title").textContent = d.title;
+      document.getElementById("v2Meta").textContent = d.meta;
+      document.getElementById("v2InsightText").textContent = d.insight;
+
+      const m = d.metrics;
+      document.getElementById("v2MetricsGrid").innerHTML = [
+        ["播放量", m.plays, m.playsSub],
+        ["点赞量", m.likes, m.likesSub],
+        ["评论量", m.comments, m.commentsSub],
+        ["分享量", m.shares, m.sharesSub],
+        ["收藏量", m.collects, m.collectsSub],
+        ["涨粉数", m.newFans, m.newFansSub]
+      ].map(([lbl, val, sub]) => `
+        <div class="v2a-metric">
+          <span class="v2a-m-lbl">${lbl}</span>
+          <span class="v2a-m-val">${esc(val)}</span>
+          <span class="v2a-m-sub">${esc(sub)}</span>
+        </div>`).join("");
+
+      const q = d.quality;
+      document.getElementById("v2QualityGrid").innerHTML = [
+        ["完播率", q.finish], ["平均播放", q.avgSec], ["5秒完播", q.sec5], ["2秒跳出", q.skip2]
+      ].map(([l, v]) => `<div><div class="v2a-q-val">${esc(v)}</div><div class="v2a-q-lbl">${l}</div></div>`).join("");
+
+      // Smooth Hourly Play Trend SVG
+      document.getElementById("v2TrendChartWrap").innerHTML = `
+        <svg viewBox="0 0 330 112" width="100%" height="112" style="display:block;overflow:visible;">
+          <defs>
+            <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FE2C55" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#FE2C55" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#ECEEF2" stroke-width="1" stroke-dasharray="3 3">
+            <line x1="0" y1="16" x2="330" y2="16"/>
+            <line x1="0" y1="48" x2="330" y2="48"/>
+            <line x1="0" y1="80" x2="330" y2="80"/>
+          </g>
+          <path d="M 4 86 C 48 84, 72 80, 112 72 C 154 62, 186 48, 224 38 C 260 28, 290 19, 326 11 L 326 90 L 4 90 Z" fill="url(#trendGrad)"/>
+          <path d="M 4 86 C 48 84, 72 80, 112 72 C 154 62, 186 48, 224 38 C 260 28, 290 19, 326 11" fill="none" stroke="#FE2C55" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="326" cy="11" r="4" fill="#FE2C55" stroke="#FFFFFF" stroke-width="1.8"/>
+          <g fill="#9A9BA4" font-size="9.5" font-family="PingFang SC, sans-serif">
+            <text x="0" y="106">18:00</text>
+            <text x="64" y="106">22:00</text>
+            <text x="128" y="106">02:00</text>
+            <text x="192" y="106">06:00</text>
+            <text x="252" y="106">10:00</text>
+            <text x="308" y="106" fill="#FE2C55" font-weight="600">现在</text>
+          </g>
+        </svg>`;
+
+      document.getElementById("v2SourcesWrap").innerHTML = d.sources.map((s) => `
+        <div class="v2a-src-row">
+          <span class="v2a-src-lbl">${esc(s.label)}</span>
+          <div class="v2a-src-track"><div class="v2a-src-fill" style="width:${s.pct}%"></div></div>
+          <span class="v2a-src-pct">${s.pct}%</span>
+        </div>`).join("");
+
+      document.getElementById("v2GotoCommentsBtn").textContent = `查看评论区 (${d.metrics.comments})`;
+
+      // Sub-view 2B
+      const vSrc = objUrls["v2_video"] || d.videoUrl || "";
+      const vid = document.getElementById("v2BgVideo");
+      const fb = document.getElementById("v2BgFallback");
+      if (vSrc) {
+        if (vid.getAttribute("data-src") !== vSrc) { vid.src = vSrc; vid.setAttribute("data-src", vSrc); }
+        vid.muted = !!d.muted;
+        vid.style.display = "block";
+        fb.style.display = "none";
+        if (d.subView === "2b") vid.play().catch(() => {});
+      } else {
+        vid.style.display = "none";
+        fb.style.display = "block";
+        fb.src = poster;
+      }
+
+      document.getElementById("v2CommentSheet").style.height = d.drawerHeight + "%";
+      document.getElementById("v2BackDataBtn").classList.toggle("hidden", !d.showBackDataBtn);
+      document.getElementById("v2CommentCountTitle").textContent = `${d.metrics.comments}条评论`;
+      document.getElementById("v2CommentsList").innerHTML = renderCommentRowsHtml(d.comments, "v2");
+      updateStatusBar();
+    }
+
+    /* =========================================================
+       V3 Render (Viewer POV 2 Swipeable Videos, Msg Badge = 2)
+    ========================================================= */
+    function renderV3() {
+      const d = state.v3;
+      const mb = document.getElementById("v3MsgBadge");
+      mb.textContent = d.msgBadge;
+      mb.classList.toggle("hidden", !String(d.msgBadge || "").trim());
+
+      const feed = document.getElementById("v3Feed");
+      feed.innerHTML = d.videos.map((v, i) => {
+        const vSrc = objUrls[v.mediaKey] || v.videoUrl || "";
+        const poster = (mediaMeta[v.mediaKey] && mediaMeta[v.mediaKey].posterDataUrl) || ART[v.defaultArt];
+        const avSrc = objUrls[v.avatarKey] || ART[v.defaultAvatar];
+        return `
+          <div class="v3-slide" data-idx="${i}">
+            <div class="v3-media" onclick="toggleV3SlidePlay(${i}, this)">
+              ${vSrc
+                ? `<video src="${vSrc}" poster="${poster}" playsinline webkit-playsinline loop></video>`
+                : `<img src="${poster}" alt="${esc(v.author)}" />`}
+            </div>
+            <div class="v3-top-scrim"></div>
+            <div class="v3-scrim"></div>
+            <svg class="video-pause-glyph" style="top:46%" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+
+            <div class="v3-rail">
+              <div class="v3-av-box">
+                <img class="v3-av-img" src="${avSrc}" alt="${esc(v.author)}" />
+                <button class="v3-follow-btn ${v.followed ? "followed" : ""}" onclick="event.stopPropagation();toggleV3Follow(${i})">${v.followed ? "✓" : "+"}</button>
+              </div>
+              <div class="v3-rail-btn" onclick="event.stopPropagation();toggleV3Action(${i}, 'liked')">
+                <svg width="31" height="31" viewBox="0 0 24 24" fill="${v.liked ? "#FE2C55" : "#FFFFFF"}"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <span class="tabular">${esc(v.likes)}</span>
+              </div>
+              <div class="v3-rail-btn" onclick="event.stopPropagation();openV3Comments(${i})">
+                <svg width="29" height="29" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M20 2H4a2 2 0 00-2 2v12a2 2 0 002 2h4l4 4 4-4h4a2 2 0 002-2V4a2 2 0 00-2-2z"/></svg>
+                <span class="tabular">${esc(v.comments)}</span>
+              </div>
+              <div class="v3-rail-btn" onclick="event.stopPropagation();toggleV3Action(${i}, 'starred')">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="${v.starred ? "#FACE15" : "#FFFFFF"}"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span class="tabular">${esc(v.stars)}</span>
+              </div>
+              <div class="v3-rail-btn" onclick="event.stopPropagation();phoneToast('已复制分享链接')">
+                <svg width="29" height="29" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/></svg>
+                <span class="tabular">${esc(v.shares)}</span>
+              </div>
+              <div class="v3-vinyl"><img src="${avSrc}" alt="disc" /></div>
+            </div>
+
+            <div class="v3-info">
+              <div class="v3-author">@${esc(v.author)}</div>
+              <div class="v3-caption">${esc(v.caption)}</div>
+              <div class="v3-sound">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-2a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>${esc(v.music)}</span>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+
+      feed.onscroll = () => {
+        const h = feed.clientHeight || 1;
+        const idx = Math.round(feed.scrollTop / h);
+        if (idx !== d.activeIndex && (idx === 0 || idx === 1)) {
+          d.activeIndex = idx;
+          playActiveV3Video();
+        }
+      };
+
+      setTimeout(() => {
+        const target = feed.querySelector(`.v3-slide[data-idx="${d.activeIndex}"]`);
+        if (target) target.scrollIntoView({ behavior: "instant" });
+        playActiveV3Video();
+      }, 20);
+
+      document.getElementById("v3MuteChip").classList.toggle("show", !!d.muted);
+    }
+
+    function playActiveV3Video() {
+      const feed = document.getElementById("v3Feed");
+      const slides = feed.querySelectorAll(".v3-slide");
+      const fill = document.getElementById("v3ProgressFill");
+      slides.forEach((sl, i) => {
+        const vid = sl.querySelector("video");
+        if (!vid) return;
+        vid.ontimeupdate = () => {
+          if (i === state.v3.activeIndex && vid.duration) {
+            fill.style.width = ((vid.currentTime / vid.duration) * 100) + "%";
+          }
+        };
+        if (i === state.v3.activeIndex) {
+          sl.classList.remove("paused");
+          vid.muted = !!state.v3.muted;
+          vid.play().catch(() => {
+            vid.muted = true;
+            state.v3.muted = true;
+            document.getElementById("v3MuteChip").classList.add("show");
+            vid.play().catch(() => {});
+          });
+        } else {
+          vid.pause();
+        }
+      });
+    }
+
+    function goV3Slide(idx) {
+      state.v3.activeIndex = idx;
+      const slide = document.querySelector(`#v3Feed .v3-slide[data-idx="${idx}"]`);
+      if (slide) slide.scrollIntoView({ behavior: "smooth" });
+      playActiveV3Video();
+      saveState();
+      if (currentDirTab === "v3") renderDirector();
+    }
+
+    function toggleV3SlidePlay(idx, el) {
+      const sl = el.closest(".v3-slide");
+      const v = sl.querySelector("video");
+      const paused = sl.classList.toggle("paused");
+      if (v) paused ? v.pause() : v.play().catch(() => {});
+    }
+
+    function toggleV3Sound(unmute) {
+      state.v3.muted = unmute ? false : !state.v3.muted;
+      document.getElementById("v3MuteChip").classList.toggle("show", !!state.v3.muted);
+      playActiveV3Video();
+      saveState();
+      if (currentDirTab === "v3") renderDirector();
+    }
+
+    function toggleV3Follow(i) {
+      state.v3.videos[i].followed = !state.v3.videos[i].followed;
+      renderV3();
+      saveState();
+    }
+
+    function toggleV3Action(i, field) {
+      state.v3.videos[i][field] = !state.v3.videos[i][field];
+      renderV3();
+      saveState();
+    }
+
+    function openV3Comments(i) {
+      const v = state.v3.videos[i];
+      document.getElementById("v3CommentTitle").textContent = `${v.comments}条评论`;
+      document.getElementById("v3CommentsList").innerHTML = (v.commentItems || []).map((c, ci) => `
+        <div class="c-row">
+          <div class="c-avatar" style="background:${AVATAR_COLORS[ci % AVATAR_COLORS.length]}">${esc(c.user.charAt(0))}</div>
+          <div class="c-body">
+            <div class="c-name">${esc(c.user)}</div>
+            <div class="c-text">${esc(c.text)}</div>
+            <div class="c-meta"><span>${esc(c.time)} · ${esc(c.ip)}</span></div>
+          </div>
+          <div class="c-like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="tabular">${c.likes}</span></div>
+        </div>`).join("");
+      document.getElementById("v3CommentSheet").classList.remove("closed");
+    }
+
+    function closeV3Comments() {
+      document.getElementById("v3CommentSheet").classList.add("closed");
+    }
+
+    /* =========================================================
+       V4 Render (Storm Comments + Adjustable Exposed Top Video)
+    ========================================================= */
+    function renderV4() {
+      const d = state.v4;
+      const vSrc = objUrls["v4_video"] || d.videoUrl || "";
+      const vid = document.getElementById("v4BgVideo");
+      const fb = document.getElementById("v4BgFallback");
+      const poster = (mediaMeta["v4_video"] && mediaMeta["v4_video"].posterDataUrl) || ART.v4Bg;
+
+      if (vSrc) {
+        if (vid.getAttribute("data-src") !== vSrc) { vid.src = vSrc; vid.setAttribute("data-src", vSrc); }
+        vid.muted = !!d.muted;
+        vid.style.display = "block";
+        fb.style.display = "none";
+        vid.play().catch(() => {});
+      } else {
+        vid.style.display = "none";
+        fb.style.display = "block";
+        fb.src = poster;
+      }
+
+      const exposed = Math.max(15, Math.min(50, parseInt(d.exposedPct, 10) || 30));
+      document.getElementById("v4CommentSheet").style.height = (100 - exposed) + "%";
+      document.getElementById("v4PauseGlyph").style.top = (exposed / 2) + "%";
+      document.getElementById("v4SortPill").textContent = d.sortLabel || "热度";
+
+      const cnt = surgeDisplayCount !== null ? surgeDisplayCount : d.totalCount;
+      document.getElementById("v4CommentCountTitle").textContent = `${Number(cnt).toLocaleString()}条评论`;
+
+      const listToShow = surgeVisibleComments !== null ? surgeVisibleComments : d.comments;
+      document.getElementById("v4CommentsList").innerHTML = renderCommentRowsHtml(listToShow, "v4");
+      updateStatusBar();
+    }
+
+    function toggleV4Drawer(open) {
+      document.getElementById("v4CommentSheet").classList.toggle("closed", !open);
+      document.getElementById("v4ReopenBtn").classList.toggle("show", !open && !state.v4.hideCornerBadge);
+    }
+
+    function toggleBgVideoPlay(ver) {
+      const stage = document.getElementById(ver + "VideoStage");
+      const vid = document.getElementById(ver + "BgVideo");
+      const paused = stage.classList.toggle("paused");
+      if (vid && vid.style.display !== "none") {
+        paused ? vid.pause() : vid.play().catch(() => {});
+      }
+    }
+
+    /* Live Surge Auto-Pop Simulation for Shot 84 / 85 */
+    function startSurge() {
+      stopSurge();
+      const all = state.v4.comments;
+      if (all.length <= 4) { phoneToast("请先保留至少5条评论"); return; }
+
+      surgeRunning = true;
+      // Show initial 4 calm-ish bottom items, pop remaining one by one on top
+      const initial = all.slice(-4).map((c) => ({ ...c, _pop: false }));
+      const queue = all.slice(0, all.length - 4).reverse();
+      surgeVisibleComments = initial;
+      surgeDisplayCount = Math.max(1248, state.v4.totalCount - queue.length * 198);
+      renderV4();
+
+      const speed = parseInt(state.v4.surgeSpeedMs, 10) || 900;
+      const step = () => {
+        if (!queue.length) {
+          surgeDisplayCount = state.v4.totalCount;
+          surgeRunning = false;
+          renderV4();
+          if (currentDirTab === "v4") renderDirector();
+          return;
+        }
+        const next = { ...queue.shift(), _pop: true };
+        surgeVisibleComments = [next, ...surgeVisibleComments];
+        surgeDisplayCount = Math.min(state.v4.totalCount, surgeDisplayCount + Math.floor(140 + Math.random() * 110));
+        renderV4();
+        const sc = document.getElementById("v4CommentsList");
+        if (sc) sc.scrollTop = 0;
+        surgeTimer = setTimeout(step, speed);
+      };
+      surgeTimer = setTimeout(step, speed);
+      if (currentDirTab === "v4") renderDirector();
+    }
+
+    function stopSurge() {
+      if (surgeTimer) { clearTimeout(surgeTimer); surgeTimer = null; }
+      surgeRunning = false;
+    }
+
+    function resetSurgeStatic() {
+      stopSurge();
+      surgeVisibleComments = null;
+      surgeDisplayCount = null;
+      renderV4();
+      if (currentDirTab === "v4") renderDirector();
+    }
+
+    /* Shared Comment HTML Renderer */
+    function renderCommentRowsHtml(list, scope) {
+      return (list || []).map((c, idx) => {
+        const bg = AVATAR_COLORS[idx % AVATAR_COLORS.length];
+        const repliesHtml = (c.replies && c.replies.length)
+          ? `<div class="c-replies">${c.replies.map((r, ri) => `
+              <div class="c-reply-row">
+                <div class="c-avatar" style="background:${AVATAR_COLORS[(idx + ri + 3) % AVATAR_COLORS.length]}">${esc((r.user || "友").charAt(0))}</div>
+                <div class="c-body">
+                  <div class="c-name">${esc(r.user)}</div>
+                  <div class="c-text">${esc(r.text)}</div>
+                  <div class="c-meta"><span>${esc(r.time || "")} · ${esc(r.ip || "")}</span><span class="c-reply-lbl">回复</span></div>
+                </div>
+              </div>`).join("")}</div>`
+          : "";
+        return `
+          <div class="c-row ${c._pop ? "pop-in" : ""}">
+            <div class="c-avatar" style="background:${bg}">${esc((c.user || "友").charAt(0))}</div>
+            <div class="c-body">
+              <div class="c-name">${esc(c.user)}</div>
+              <div class="c-text">${esc(c.text)}</div>
+              <div class="c-meta">
+                <span>${esc(c.time)} · ${esc(c.ip)}</span>
+                <span class="c-reply-lbl">回复</span>
+              </div>
+              ${repliesHtml}
+            </div>
+            <div class="c-like ${c.liked ? "liked" : ""}" onclick="toggleCommentLike('${scope}', '${c.id}')">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="${c.liked ? "#FE2C55" : "none"}" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span class="tabular">${c.likes}</span>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function toggleCommentLike(scope, cid) {
+      const list = scope === "v2" ? state.v2.comments : state.v4.comments;
+      const item = list.find((x) => x.id === cid);
+      if (!item) return;
+      item.liked = !item.liked;
+      item.likes = Math.max(0, (parseInt(item.likes, 10) || 0) + (item.liked ? 1 : -1));
+      if (scope === "v2") renderV2();
+      else {
+        if (surgeVisibleComments) {
+          const s = surgeVisibleComments.find((x) => x.id === cid);
+          if (s) { s.liked = item.liked; s.likes = item.likes; }
+        }
+        renderV4();
+      }
+      saveState();
+    }
+
+    /* =========================================================
+       Director Panel Render (Context-Aware per Tab)
+    ========================================================= */
+    function mediaSlotHtml(key, label, sub, isVideo) {
+      const meta = mediaMeta[key];
+      const accept = isVideo ? "video/*,.mp4,.mov,.webm,.m4v" : "image/*";
+      const handler = isVideo ? `saveLocalVideo('${key}', this.files[0])` : `saveLocalImage('${key}', this.files[0])`;
+      return `
+        <label class="upload-slot">
+          <input type="file" accept="${accept}" style="display:none" onchange="if(this.files[0]) ${handler}; this.value='';" />
+          <span class="upload-slot-main">＋ ${label}</span>
+          <span class="upload-slot-sub">${sub}</span>
+        </label>
+        ${meta ? `
+          <div class="media-meta-box">
+            <span class="media-meta-name">${esc(meta.name)}</span>
+            <span class="tabular" style="color:var(--studio-muted);flex-shrink:0;">${fmtBytes(meta.size)}</span>
+            <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="removeLocalMedia('${key}')">删除</button>
+          </div>` : ""}`;
+    }
+
+    function renderDirector() {
+      const body = document.getElementById("dirBody");
+
+      if (currentDirTab === "v1") {
+        const p = state.v1;
+        body.innerHTML = `
+          <div class="card">
+            <div class="card-title">消息红点（镜29核心）</div>
+            <div class="field">
+              <label class="lbl">底部「消息」红点文字（留空则隐藏）</label>
+              <input class="inp" value="${escAttr(p.msgBadge)}" oninput="state.v1.msgBadge=this.value;renderV1();saveState();" placeholder="99+" />
+              <div class="chip-row">
+                <button class="btn" onclick="setV1Msg('99+')">99+</button>
+                <button class="btn" onclick="setV1Msg('12')">12</button>
+                <button class="btn" onclick="setV1Msg('2')">2</button>
+                <button class="btn" onclick="setV1Msg('')">隐藏</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">主页基础资料</div>
+            <div class="row-2">
+              <div class="field"><label class="lbl">昵称</label><input class="inp" value="${escAttr(p.nickname)}" oninput="state.v1.nickname=this.value;renderV1();saveState();" /></div>
+              <div class="field"><label class="lbl">抖音号</label><input class="inp" value="${escAttr(p.douyinId)}" oninput="state.v1.douyinId=this.value;renderV1();saveState();" /></div>
+            </div>
+            <div class="row-3">
+              <div class="field"><label class="lbl">新访客</label><input class="inp" value="${escAttr(p.visitors)}" oninput="state.v1.visitors=this.value;renderV1();saveState();" /></div>
+              <div class="field"><label class="lbl">私密数</label><input class="inp" value="${escAttr(p.privateCount)}" oninput="state.v1.privateCount=this.value;renderV1();saveState();" /></div>
+              <div class="field"><label class="lbl">草稿数</label><input class="inp" value="${escAttr(p.draftCount)}" oninput="state.v1.draftCount=this.value;renderV1();saveState();" /></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label class="lbl">获赞</label><input class="inp" value="${escAttr(p.likes)}" oninput="state.v1.likes=this.value;renderV1();saveState();" /></div>
+              <div class="field"><label class="lbl">互关</label><input class="inp" value="${escAttr(p.mutual)}" oninput="state.v1.mutual=this.value;renderV1();saveState();" /></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label class="lbl">关注</label><input class="inp" value="${escAttr(p.following)}" oninput="state.v1.following=this.value;renderV1();saveState();" /></div>
+              <div class="field"><label class="lbl">粉丝</label><input class="inp" value="${escAttr(p.followers)}" oninput="state.v1.followers=this.value;renderV1();saveState();" /></div>
+            </div>
+            <div class="field"><label class="lbl">简介（支持换行）</label><textarea class="txt" oninput="state.v1.bio=this.value;renderV1();saveState();">${esc(p.bio)}</textarea></div>
+            <div class="row-2">
+              <div class="field"><label class="lbl">标签（逗号分隔）</label><input class="inp" value="${escAttr(p.tags)}" oninput="state.v1.tags=this.value;renderV1();saveState();" /></div>
+              <div class="field"><label class="lbl">音乐挂件</label><input class="inp" value="${escAttr(p.music)}" oninput="state.v1.music=this.value;renderV1();saveState();" /></div>
+            </div>
+            <div class="chip-row">
+              <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" ${p.showMusic ? "checked" : ""} onchange="state.v1.showMusic=this.checked;renderV1();saveState();" />显示音乐</label>
+              <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" ${p.showAvatarPlus ? "checked" : ""} onchange="state.v1.showAvatarPlus=this.checked;renderV1();saveState();" />头像绿+</label>
+              <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" ${p.showNameBadge ? "checked" : ""} onchange="state.v1.showNameBadge=this.checked;renderV1();saveState();" />昵称红点</label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">头像与头图上传</div>
+            <div class="field">${mediaSlotHtml("v1_avatar", "上传头像", "IndexedDB 本地保存", false)}</div>
+            <div class="field">${mediaSlotHtml("v1_hero", "上传主页背景头图", "建议横图或 3:2 氛围图", false)}</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">3×2 作品网格（不含周爷爷与药膳）</div>
+            ${p.works.map((w, i) => `
+              <div class="c-edit-card">
+                <div class="c-edit-head">
+                  <b style="font-size:11.5px;">${w.isDraft ? "第1格：草稿箱" : `第${i + 1}格${w.pinned ? "（置顶）" : ""}`}</b>
+                  <label class="btn" style="padding:3px 7px;font-size:10.5px;cursor:pointer;">
+                    换封面<input type="file" accept="image/*" style="display:none" onchange="if(this.files[0]) saveLocalImage('${w.coverKey}', this.files[0])" />
+                  </label>
+                </div>
+                ${w.isDraft ? "" : `
+                  <div class="row-2">
+                    <input class="inp" value="${escAttr(w.title)}" oninput="state.v1.works[${i}].title=this.value;renderV1();saveState();" placeholder="标题" />
+                    <input class="inp" value="${escAttr(w.views)}" oninput="state.v1.works[${i}].views=this.value;renderV1();saveState();" placeholder="播放量" />
+                  </div>`}
+              </div>`).join("")}
+          </div>`;
+      } else if (currentDirTab === "v2") {
+        const d = state.v2;
+        body.innerHTML = `
+          <div class="seg-2">
+            <button class="seg-btn ${d.subView === "2a" ? "active" : ""}" onclick="setV2Sub('2a')">2A 作品后台数据</button>
+            <button class="seg-btn ${d.subView === "2b" ? "active" : ""}" onclick="setV2Sub('2b')">2B 爷爷视频评论区</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">周爷爷赶狗护花视频</div>
+            ${mediaSlotHtml("v2_video", "上传本地小视频（自动截首帧）", "MP4 / MOV / WebM · IndexedDB 持久化", true)}
+            <div class="chip-row">
+              <button class="btn" onclick="toggleBgVideoPlay('v2')">播放/暂停</button>
+              <button class="btn" onclick="state.v2.muted=!state.v2.muted;renderV2();saveState();renderDirector();">${d.muted ? "静音中（点开声音）" : "外放声音中"}</button>
+              <label class="btn" style="cursor:pointer;">自定义封面<input type="file" accept="image/*" style="display:none" onchange="if(this.files[0]) saveLocalImage('v2_cover', this.files[0])" /></label>
+            </div>
+          </div>
+
+          ${d.subView === "2a" ? `
+            <div class="card">
+              <div class="card-title">作品信息与高亮条</div>
+              <div class="field"><label class="lbl">标题</label><input class="inp" value="${escAttr(d.title)}" oninput="state.v2.title=this.value;renderV2();saveState();" /></div>
+              <div class="field"><label class="lbl">发布时间/时长</label><input class="inp" value="${escAttr(d.meta)}" oninput="state.v2.meta=this.value;renderV2();saveState();" /></div>
+              <div class="field"><label class="lbl">粉色提示条</label><input class="inp" value="${escAttr(d.insight)}" oninput="state.v2.insight=this.value;renderV2();saveState();" /></div>
+            </div>
+            <div class="card">
+              <div class="card-title">6项核心数据</div>
+              <div class="row-2">
+                <div class="field"><label class="lbl">播放量</label><input class="inp" value="${escAttr(d.metrics.plays)}" oninput="state.v2.metrics.plays=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">点赞量</label><input class="inp" value="${escAttr(d.metrics.likes)}" oninput="state.v2.metrics.likes=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">评论量</label><input class="inp" value="${escAttr(d.metrics.comments)}" oninput="state.v2.metrics.comments=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">分享量</label><input class="inp" value="${escAttr(d.metrics.shares)}" oninput="state.v2.metrics.shares=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">收藏量</label><input class="inp" value="${escAttr(d.metrics.collects)}" oninput="state.v2.metrics.collects=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">涨粉数</label><input class="inp" value="${escAttr(d.metrics.newFans)}" oninput="state.v2.metrics.newFans=this.value;renderV2();saveState();" /></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">4项播放质量</div>
+              <div class="row-2">
+                <div class="field"><label class="lbl">完播率</label><input class="inp" value="${escAttr(d.quality.finish)}" oninput="state.v2.quality.finish=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">平均播放</label><input class="inp" value="${escAttr(d.quality.avgSec)}" oninput="state.v2.quality.avgSec=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">5秒完播</label><input class="inp" value="${escAttr(d.quality.sec5)}" oninput="state.v2.quality.sec5=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">2秒跳出</label><input class="inp" value="${escAttr(d.quality.skip2)}" oninput="state.v2.quality.skip2=this.value;renderV2();saveState();" /></div>
+              </div>
+            </div>
+          ` : `
+            <div class="card">
+              <div class="card-title">评论抽屉设置</div>
+              <div class="field">
+                <label class="lbl">抽屉高度：<b class="tabular">${d.drawerHeight}%</b></label>
+                <input type="range" min="50" max="82" value="${d.drawerHeight}" style="width:100%" oninput="state.v2.drawerHeight=this.value;renderV2();saveState();this.previousElementSibling.querySelector('b').textContent=this.value+'%';" />
+              </div>
+              <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+                <input type="checkbox" ${d.showBackDataBtn ? "checked" : ""} onchange="state.v2.showBackDataBtn=this.checked;renderV2();saveState();" />
+                显示左上角「&lt; 数据」返回按钮
+              </label>
+            </div>
+            <div class="card">
+              <div class="card-title">暖评列表 (${d.comments.length}) <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="addComment('v2')">+ 新增</button></div>
+              ${d.comments.map((c, i) => `
+                <div class="c-edit-card">
+                  <div class="c-edit-head">
+                    <input class="inp" style="width:46%" value="${escAttr(c.user)}" oninput="state.v2.comments[${i}].user=this.value;renderV2();saveState();" />
+                    <input class="inp tabular" style="width:26%" value="${escAttr(c.likes)}" oninput="state.v2.comments[${i}].likes=parseInt(this.value,10)||0;renderV2();saveState();" />
+                    <button class="btn" style="padding:4px 7px;font-size:11px;" onclick="delComment('v2', ${i})">删</button>
+                  </div>
+                  <input class="inp" value="${escAttr(c.text)}" oninput="state.v2.comments[${i}].text=this.value;renderV2();saveState();" />
+                </div>`).join("")}
+            </div>
+          `}`;
+      } else if (currentDirTab === "v3") {
+        const d = state.v3;
+        body.innerHTML = `
+          <div class="card">
+            <div class="card-title">视角切换与音频控制（镜55）</div>
+            <div class="seg-2">
+              <button class="seg-btn ${d.activeIndex === 0 ? "active" : ""}" onclick="goV3Slide(0)">第1条：许今仙人掌</button>
+              <button class="seg-btn ${d.activeIndex === 1 ? "active" : ""}" onclick="goV3Slide(1)">第2条：别人药膳</button>
+            </div>
+            <div class="row-2" style="align-items:end;">
+              <div class="field" style="margin:0;">
+                <label class="lbl">底部「消息」红点</label>
+                <input class="inp" value="${escAttr(d.msgBadge)}" oninput="state.v3.msgBadge=this.value;renderV3();saveState();" />
+              </div>
+              <button class="btn ${d.muted ? "" : "btn-sage"}" style="height:31px;" onclick="toggleV3Sound()">${d.muted ? "🔇 声音已静音" : "🔊 外放声音已开启"}</button>
+            </div>
+          </div>
+
+          ${d.videos.map((v, i) => `
+            <div class="card">
+              <div class="card-title">第 ${i + 1} 条：@${esc(v.author)}</div>
+              <div class="field">${mediaSlotHtml(v.mediaKey, i === 0 ? "上传许今仙人掌视频" : "上传别人的药膳视频", "支持本地小视频 · 刷新保留", true)}</div>
+              <div class="row-2">
+                <div class="field"><label class="lbl">博主昵称</label><input class="inp" value="${escAttr(v.author)}" oninput="state.v3.videos[${i}].author=this.value;renderV3();saveState();" /></div>
+                <div class="field"><label class="lbl">关注状态</label>
+                  <button class="btn btn-block" onclick="toggleV3Follow(${i});renderDirector();">${v.followed ? "已关注 ✓" : "未关注 +"}</button>
+                </div>
+              </div>
+              <div class="field"><label class="lbl">文案</label><textarea class="txt" oninput="state.v3.videos[${i}].caption=this.value;renderV3();saveState();">${esc(v.caption)}</textarea></div>
+              <div class="row-2">
+                <div class="field"><label class="lbl">点赞</label><input class="inp" value="${escAttr(v.likes)}" oninput="state.v3.videos[${i}].likes=this.value;renderV3();saveState();" /></div>
+                <div class="field"><label class="lbl">评论</label><input class="inp" value="${escAttr(v.comments)}" oninput="state.v3.videos[${i}].comments=this.value;renderV3();saveState();" /></div>
+                <div class="field"><label class="lbl">收藏</label><input class="inp" value="${escAttr(v.stars)}" oninput="state.v3.videos[${i}].stars=this.value;renderV3();saveState();" /></div>
+                <div class="field"><label class="lbl">分享</label><input class="inp" value="${escAttr(v.shares)}" oninput="state.v3.videos[${i}].shares=this.value;renderV3();saveState();" /></div>
+              </div>
+            </div>`).join("")}`;
+      } else if (currentDirTab === "v4") {
+        const d = state.v4;
+        body.innerHTML = `
+          <div class="card">
+            <div class="card-title">V4 背景视频（提前拍好直接拖入）</div>
+            ${mediaSlotHtml("v4_video", "上传 V4 露出背景视频", "自动循环播放 · 可静音或开声", true)}
+            <div class="field" style="margin-top:8px;">
+              <label class="lbl">顶部露出视频高度：<b class="tabular">${d.exposedPct}%</b>（抽屉占 ${100 - d.exposedPct}%）</label>
+              <input type="range" min="15" max="50" value="${d.exposedPct}" style="width:100%" oninput="state.v4.exposedPct=this.value;renderV4();saveState();this.previousElementSibling.querySelector('b').textContent=this.value+'%';" />
+            </div>
+            <div class="chip-row">
+              <button class="btn" onclick="toggleBgVideoPlay('v4')">播放/暂停</button>
+              <button class="btn" onclick="state.v4.muted=!state.v4.muted;renderV4();saveState();renderDirector();">${d.muted ? "🔇 静音" : "🔊 有声"}</button>
+              <label style="font-size:11px;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" ${d.hideStatusBar ? "checked" : ""} onchange="state.v4.hideStatusBar=this.checked;renderV4();saveState();" />隐藏状态栏</label>
+            </div>
+          </div>
+
+          <div class="card" style="background:#FFF9FA;border-color:#F5D2DA;">
+            <div class="card-title">⚡ 模拟评论飙升（镜84/85录屏神器）</div>
+            <div class="row-2" style="margin-bottom:7px;">
+              <div class="field" style="margin:0;">
+                <label class="lbl">总评论数基准</label>
+                <input class="inp tabular" value="${escAttr(d.totalCount)}" oninput="state.v4.totalCount=parseInt(this.value,10)||0;surgeDisplayCount=null;renderV4();saveState();" />
+              </div>
+              <div class="field" style="margin:0;">
+                <label class="lbl">弹出速度</label>
+                <select class="sel" onchange="state.v4.surgeSpeedMs=this.value;saveState();">
+                  <option value="1800" ${Number(d.surgeSpeedMs) === 1800 ? "selected" : ""}>慢 1.8s</option>
+                  <option value="900" ${Number(d.surgeSpeedMs) === 900 ? "selected" : ""}>中 0.9s</option>
+                  <option value="400" ${Number(d.surgeSpeedMs) === 400 ? "selected" : ""}>快 0.4s</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2">
+              <button class="btn btn-pink" onclick="${surgeRunning ? "stopSurge();renderDirector();" : "startSurge();"}">${surgeRunning ? "■ 停止弹出" : "▶ 自动弹出新评论"}</button>
+              <button class="btn" onclick="resetSurgeStatic()">重置静态全表</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">爆雷评论列表 (${d.comments.length}) <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="addComment('v4')">+ 新增</button></div>
+            ${d.comments.map((c, i) => `
+              <div class="c-edit-card">
+                <div class="c-edit-head">
+                  <input class="inp" style="width:40%" value="${escAttr(c.user)}" oninput="state.v4.comments[${i}].user=this.value;renderV4();saveState();" />
+                  <input class="inp tabular" style="width:22%" value="${escAttr(c.likes)}" oninput="state.v4.comments[${i}].likes=parseInt(this.value,10)||0;renderV4();saveState();" />
+                  <button class="btn" style="padding:3px 6px;font-size:10px;" onclick="moveComment(${i},-1)">↑</button>
+                  <button class="btn" style="padding:3px 6px;font-size:10px;" onclick="moveComment(${i},1)">↓</button>
+                  <button class="btn" style="padding:3px 6px;font-size:10px;" onclick="delComment('v4',${i})">删</button>
+                </div>
+                <input class="inp" value="${escAttr(c.text)}" oninput="state.v4.comments[${i}].text=this.value;renderV4();saveState();" />
+              </div>`).join("")}
+          </div>`;
+      } else if (currentDirTab === "export") {
+        const base = window.location.origin + window.location.pathname;
+        const links = [
+          ["V1 主页（纯净）", `${base}?v=v1&clean=1`],
+          ["V2 数据/暖评（纯净）", `${base}?v=v2&clean=1`],
+          ["V3 他人视角（纯净）", `${base}?v=v3&clean=1`],
+          ["V4 爆雷评论（纯净）", `${base}?v=v4&clean=1`]
+        ];
+        body.innerHTML = `
+          <div class="card">
+            <div class="card-title">各分镜纯净直达链接（一键复制）</div>
+            ${links.map(([label, url]) => `
+              <div class="url-item">
+                <div style="min-width:0;flex:1;">
+                  <div style="font-weight:600;color:var(--studio-ink);margin-bottom:1px;">${label}</div>
+                  <div class="url-text">${esc(url)}</div>
+                </div>
+                <button class="btn" style="padding:4px 8px;font-size:11px;" onclick="copyText('${escAttr(url)}','已复制链接')">复制</button>
+              </div>`).join("")}
+          </div>
+
+          <div class="card">
+            <div class="card-title">配置导出 / 导入 / 重置</div>
+            <p class="note" style="margin-bottom:9px;">
+              本地上传的视频存储在当前浏览器的 <b>IndexedDB</b> 中（不会上传到服务器）。部署到 GitHub Pages 给多台手机共用时，请把压缩后的小 <code>.mp4</code> 放进仓库，并在 <code>config.json</code> 的 <code>videoUrl</code> 字段填入相对路径（如 <code>./dog.mp4</code>）。
+            </p>
+            <button class="btn btn-sage btn-block" onclick="exportConfigJson()">导出 config.json</button>
+            <label class="btn btn-block" style="margin-top:6px;cursor:pointer;">
+              导入 config.json
+              <input type="file" accept=".json" style="display:none" onchange="importConfigJson(event)" />
+            </label>
+            <button class="btn btn-block" style="margin-top:6px;color:var(--dy-pink);border-color:#F5C2CC;" onclick="resetAllDefaults()">恢复全部默认设定</button>
+          </div>`;
+      }
+    }
+
+    function setV1Msg(val) {
+      state.v1.msgBadge = val;
+      renderV1();
+      saveState();
+      renderDirector();
+    }
+
+    function addComment(scope) {
+      const list = scope === "v2" ? state.v2.comments : state.v4.comments;
+      list.unshift({
+        id: scope + "c" + Date.now(),
+        user: "新网友",
+        text: "在这里编辑评论内容",
+        likes: 66,
+        time: "刚刚",
+        ip: "四川",
+        liked: false,
+        replies: []
+      });
+      if (scope === "v2") renderV2();
+      else { surgeVisibleComments = null; renderV4(); }
+      saveState();
+      renderDirector();
+    }
+
+    function delComment(scope, i) {
+      const list = scope === "v2" ? state.v2.comments : state.v4.comments;
+      list.splice(i, 1);
+      if (scope === "v2") renderV2();
+      else { surgeVisibleComments = null; renderV4(); }
+      saveState();
+      renderDirector();
+    }
+
+    function moveComment(i, dir) {
+      const list = state.v4.comments;
+      const t = i + dir;
+      if (t < 0 || t >= list.length) return;
+      const [item] = list.splice(i, 1);
+      list.splice(t, 0, item);
+      surgeVisibleComments = null;
+      renderV4();
+      saveState();
+      renderDirector();
+    }
+
+    function exportConfigJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "config.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      phoneToast("已导出 config.json");
+    }
+
+    function importConfigJson(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.v1) {
+            state = mergeDeep(structuredClone(DEFAULT_STATE), parsed);
+            saveState();
+            syncGlobalInputs();
+            renderActiveVersion();
+            renderDirector();
+            phoneToast("config.json 导入成功");
+          }
+        } catch (_) { phoneToast("JSON 格式错误"); }
+      };
+      r.readAsText(f);
+      e.target.value = "";
+    }
+
+    async function resetAllDefaults() {
+      stopSurge();
+      surgeVisibleComments = null;
+      surgeDisplayCount = null;
+      await mediaClearAll();
+      Object.keys(objUrls).forEach((k) => { URL.revokeObjectURL(objUrls[k]); delete objUrls[k]; });
+      Object.keys(mediaMeta).forEach((k) => delete mediaMeta[k]);
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_STATE);
+      syncGlobalInputs();
+      renderActiveVersion();
+      renderDirector();
+      phoneToast("已恢复全部默认");
+    }
+
+    /* =========================================================
+       Clean Mode, Shortcuts & Utilities
+    ========================================================= */
+    function enterCleanMode() {
+      document.body.classList.add("clean-mode");
+      document.getElementById("directorPanel").classList.remove("force-open");
+      fitPhoneToViewport();
+      showCleanToast();
+    }
+
+    function toggleDirectorForce(open) {
+      const panel = document.getElementById("directorPanel");
+      if (open) panel.classList.add("force-open");
+      else panel.classList.remove("force-open");
+    }
+
+    let cleanToastTimer = null;
+    function showCleanToast() {
+      const el = document.getElementById("cleanToast");
+      el.classList.add("show");
+      clearTimeout(cleanToastTimer);
+      cleanToastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    let pToastTimer = null;
+    function phoneToast(msg) {
+      const el = document.getElementById("phoneToast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(pToastTimer);
+      pToastTimer = setTimeout(() => el.classList.remove("show"), 1600);
+    }
+
+    function copyText(text, okMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      phoneToast(okMsg || "已复制");
+    }
+
+    function bindEvents() {
+      window.addEventListener("resize", fitPhoneToViewport);
+
+      // Triple-tap status bar clock to re-open Director Panel from clean mode
+      let taps = 0, tapTimer = null;
+      document.getElementById("stClockTap").addEventListener("click", () => {
+        taps++;
+        clearTimeout(tapTimer);
+        if (taps >= 3) {
+          taps = 0;
+          if (document.body.classList.contains("clean-mode") && window.innerWidth > 860) {
+            document.body.classList.remove("clean-mode");
+            fitPhoneToViewport();
+          } else {
+            toggleDirectorForce(true);
+          }
+        } else {
+          tapTimer = setTimeout(() => { taps = 0; }, 650);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key.toLowerCase() === "f" && !e.ctrlKey && !e.metaKey) {
+          document.body.classList.toggle("clean-mode");
+          fitPhoneToViewport();
+          if (document.body.classList.contains("clean-mode")) showCleanToast();
+        }
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "e") {
+          e.preventDefault();
+          toggleDirectorForce(true);
+        }
+        if (currentVersion === "v3") {
+          if (e.key === "ArrowDown") goV3Slide(1);
+          if (e.key === "ArrowUp") goV3Slide(0);
+        }
+      });
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function escAttr(s) {
+      return esc(s).replace(/"/g, "&quot;");
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
