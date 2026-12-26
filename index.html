@@ -3,10 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#000000" id="themeColorMeta" />
   <title>今天见 - 抖音拍摄道具 (V1-V4)</title>
   <style>
     :root {
@@ -42,19 +38,12 @@
     }
 
     html, body {
-      margin: 0;
-      padding: 0;
       width: 100%;
       height: 100%;
-      min-height: 100dvh;
       overflow: hidden;
       font-family: var(--font-sans);
       background: var(--studio-bg);
       color: var(--studio-ink);
-    }
-    body.clean-mode,
-    html:has(body.clean-mode) {
-      background: #000000;
     }
 
     .ui-noselect {
@@ -174,9 +163,6 @@
 
     /* Real Mobile Viewport (< 860px) */
     @media (max-width: 860px) {
-      html, body {
-        background: #000000;
-      }
       .stage {
         padding: 0;
         gap: 0;
@@ -893,100 +879,6 @@
       flex-direction: column;
     }
     .v2-sub.active { display: flex; }
-    .phone-screen.no-sim-bar .v2a-header,
-    .phone-screen.no-sim-bar .v2c-header {
-      margin-top: 0;
-      padding-top: var(--safe-top);
-      height: calc(44px + var(--safe-top));
-    }
-    .phone-screen.no-sim-bar .v1-hero-bar {
-      top: calc(12px + var(--safe-top));
-    }
-    .phone-screen.no-sim-bar .v3-top-nav {
-      top: calc(8px + var(--safe-top));
-    }
-    .phone-screen.no-sim-bar .v3-mute-chip {
-      top: calc(54px + var(--safe-top));
-    }
-    /* V2C 6-grid Works Switch View */
-    .v2c-wrap {
-      background: #FFFFFF;
-    }
-    .v2c-header {
-      margin-top: calc(44px + var(--safe-top));
-      height: 44px;
-      padding: 0 12px;
-      background: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 0.5px solid #EAECEF;
-      flex-shrink: 0;
-    }
-    .v2c-header-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--dy-ink);
-    }
-    .v2c-scroll {
-      flex: 1;
-      background: #FFFFFF;
-      padding-bottom: calc(56px + var(--safe-bottom));
-    }
-    .v2c-mini-tabs {
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      height: 40px;
-      border-bottom: 0.5px solid #ECECEF;
-      font-size: 14px;
-      color: #777983;
-    }
-    .v2c-mini-tabs span.active {
-      color: var(--dy-ink);
-      font-weight: 700;
-      position: relative;
-      height: 100%;
-      display: inline-flex;
-      align-items: center;
-    }
-    .v2c-mini-tabs span.active::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 2.5px;
-      border-radius: 2px;
-      background: var(--dy-ink);
-    }
-    .v2c-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      background: #FFFFFF;
-      padding-top: 2px;
-    }
-    .v2c-badge-new {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      padding: 1.5px 5px;
-      border-radius: 3px;
-      background: var(--dy-pink);
-      color: #FFFFFF;
-      font-size: 10px;
-      font-weight: 700;
-    }
-    .seg-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 4px;
-      background: #F0F0EC;
-      padding: 3px;
-      border-radius: 9px;
-      margin-bottom: 10px;
-    }
 
     /* 2A Analytics */
     .v2a-wrap {
@@ -2232,42 +2124,6 @@
                 </div>
               </div>
             </div>
-
-            <!-- Sub-view 2C: V2 6-grid Works (妆教×2、vlog×1、瑜伽×1、最新爷爷赶狗×1、美照×1) -->
-            <div class="v2-sub v2c-wrap" id="v2SubC">
-              <div class="v2c-header">
-                <button style="background:none;border:none;color:#161823;cursor:pointer;display:flex;align-items:center;gap:2px;font-size:12.5px;font-weight:600;" onclick="setV2Sub('2a')">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-                  数据
-                </button>
-                <span class="v2c-header-title">今天见 · 作品</span>
-                <button style="background:none;border:none;color:#8A8B94;cursor:pointer;font-size:12px;" onclick="switchVersion('v1')">主页</button>
-              </div>
-              <div class="v2c-scroll scroll-hide">
-                <div class="v2c-mini-tabs">
-                  <span class="active">作品 6</span>
-                  <span>日常</span>
-                  <span>推荐</span>
-                  <span>收藏</span>
-                  <span>喜欢</span>
-                </div>
-                <div class="v2c-grid" id="v2WorksGrid"></div>
-              </div>
-              <nav class="dy-bottom-nav">
-                <div class="dy-nav-item" onclick="switchVersion('v3')">首页</div>
-                <div class="dy-nav-item">朋友</div>
-                <div class="dy-nav-item">
-                  <div class="dy-plus-light">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>
-                  </div>
-                </div>
-                <div class="dy-nav-item">
-                  <span>消息</span>
-                  <span class="dy-nav-badge tabular" id="v2cMsgBadge">99+</span>
-                </div>
-                <div class="dy-nav-item active" onclick="switchVersion('v1')">我</div>
-              </nav>
-            </div>
           </section>
 
           <!-- ==================== V3: 他人视角推荐流 (镜55, 消息2) ==================== -->
@@ -2603,15 +2459,13 @@
         draftCount: "2",
         msgBadge: "99+",
         friendBadge: "",
-        heroUrl: "",
-        avatarUrl: "",
         works: [
-          { id: "w_draft", isDraft: true, pinned: false, title: "草稿箱", views: "", coverKey: "v1_w_draft", coverUrl: "", defaultArt: "draft" },
-          { id: "w_1", isDraft: false, pinned: true, title: "全职自媒体博主的一天", views: "6.2万", coverKey: "v1_w_1", coverUrl: "", defaultArt: "vlogDay" },
-          { id: "w_2", isDraft: false, pinned: false, title: "10分钟早八伪素颜妆教", views: "1.1万", coverKey: "v1_w_2", coverUrl: "", defaultArt: "makeup" },
-          { id: "w_3", isDraft: false, pinned: false, title: "居家瑜伽拉伸｜晚饭前动一动", views: "1.4万", coverKey: "v1_w_3", coverUrl: "", defaultArt: "yoga" },
-          { id: "w_4", isDraft: false, pinned: false, title: "独居第412天，凌晨两点还在改最后一版脚本", views: "1.8万", coverKey: "v1_w_4", coverUrl: "", defaultArt: "lateNight" },
-          { id: "w_5", isDraft: false, pinned: false, title: "成都雨天咖啡馆剪片｜甲方的第5版修改意见", views: "8,420", coverKey: "v1_w_5", coverUrl: "", defaultArt: "cafe" }
+          { id: "w_draft", isDraft: true, pinned: false, title: "草稿箱", views: "", coverKey: "v1_w_draft", defaultArt: "draft" },
+          { id: "w_1", isDraft: false, pinned: true, title: "全职自媒体博主的一天", views: "6.2万", coverKey: "v1_w_1", defaultArt: "vlogDay" },
+          { id: "w_2", isDraft: false, pinned: false, title: "10分钟早八伪素颜妆教", views: "1.1万", coverKey: "v1_w_2", defaultArt: "makeup" },
+          { id: "w_3", isDraft: false, pinned: false, title: "居家瑜伽拉伸｜晚饭前动一动", views: "1.4万", coverKey: "v1_w_3", defaultArt: "yoga" },
+          { id: "w_4", isDraft: false, pinned: false, title: "独居第412天，凌晨两点还在改最后一版脚本", views: "1.8万", coverKey: "v1_w_4", defaultArt: "lateNight" },
+          { id: "w_5", isDraft: false, pinned: false, title: "成都雨天咖啡馆剪片｜甲方的第5版修改意见", views: "8,420", coverKey: "v1_w_5", defaultArt: "cafe" }
         ]
       },
       v2: {
@@ -2641,14 +2495,6 @@
         ],
         videoUrl: "", // relative path from config.json if deployed
         drawerHeight: 68,
-        works: [
-          { id: "v2w_1", tag: "最新", title: "周爷爷护花实录｜本来想好好介绍花结果……", views: "18.4万", coverKey: "v2_w_1", coverUrl: "", defaultArt: "courtyardDog", openComments: true },
-          { id: "v2w_2", tag: "置顶", title: "全职自媒体博主的一天 vlog", views: "6.2万", coverKey: "v2_w_2", coverUrl: "", defaultArt: "vlogDay" },
-          { id: "v2w_3", tag: "", title: "10分钟早八伪素颜妆教", views: "1.8万", coverKey: "v2_w_3", coverUrl: "", defaultArt: "makeup" },
-          { id: "v2w_4", tag: "", title: "秋冬清透感底妆｜不卡粉小技巧", views: "1.5万", coverKey: "v2_w_4", coverUrl: "", defaultArt: "makeup" },
-          { id: "v2w_5", tag: "", title: "居家瑜伽拉伸｜晚饭前动一动", views: "1.4万", coverKey: "v2_w_5", coverUrl: "", defaultArt: "yoga" },
-          { id: "v2w_6", tag: "", title: "成都秋日院子随拍｜光影真好", views: "9,840", coverKey: "v2_w_6", coverUrl: "", defaultArt: "cafe" }
-        ],
         showBackDataBtn: true,
         muted: true,
         comments: [
@@ -2875,15 +2721,10 @@
 
     function updateStatusBar() {
       const bar = document.getElementById("iosStatusBar");
-      const screen = document.getElementById("phoneScreen");
-      const isLightTop = currentVersion === "v2" && (state.v2.subView === "2a" || state.v2.subView === "2c");
+      const isDarkText = currentVersion === "v2" && state.v2.subView === "2a";
       const hideV4 = currentVersion === "v4" && state.v4.hideStatusBar;
-      const barHidden = !state.global.showStatusBar || hideV4;
-      bar.classList.toggle("dark", isLightTop);
-      bar.classList.toggle("hidden", barHidden);
-      if (screen) screen.classList.toggle("no-sim-bar", barHidden);
-      const tc = document.getElementById("themeColorMeta");
-      if (tc) tc.setAttribute("content", isLightTop ? "#FFFFFF" : "#000000");
+      bar.classList.toggle("dark", isDarkText);
+      bar.classList.toggle("hidden", !state.global.showStatusBar || hideV4);
       document.getElementById("stClockTap").textContent = state.global.time || "14:28";
       document.getElementById("stNet").textContent = state.global.net || "5G";
       const bat = Math.max(1, Math.min(100, parseInt(state.global.battery || "88", 10) || 88));
@@ -2916,4 +2757,963 @@
       document.querySelectorAll("video").forEach((v) => { try { v.pause(); } catch (_) {} });
     }
 
-    /* ====================================
+    /* =========================================================
+       V1 Render
+    ========================================================= */
+    function renderV1() {
+      const p = state.v1;
+      document.getElementById("v1HeroImg").src = objUrls["v1_hero"] || ART.heroBanner;
+      document.getElementById("v1AvatarImg").src = objUrls["v1_avatar"] || ART.avatarJtj;
+      document.getElementById("v1AvatarPlus").classList.toggle("hidden", !p.showAvatarPlus);
+      document.getElementById("v1Name").textContent = p.nickname;
+      const nb = document.getElementById("v1NameBadge");
+      nb.textContent = p.nameBadge;
+      nb.classList.toggle("hidden", !p.showNameBadge || !p.nameBadge);
+      document.getElementById("v1DyId").textContent = "抖音号：" + p.douyinId;
+      document.getElementById("v1Visitors").textContent = "新访客 " + p.visitors;
+      document.getElementById("v1Likes").textContent = p.likes;
+      document.getElementById("v1Mutual").textContent = p.mutual;
+      document.getElementById("v1Following").textContent = p.following;
+      document.getElementById("v1Followers").textContent = p.followers;
+      document.getElementById("v1Bio").textContent = p.bio;
+      document.getElementById("v1MusicRow").classList.toggle("hidden", !p.showMusic || !p.music.trim());
+      document.getElementById("v1Music").textContent = p.music;
+
+      const tagsEl = document.getElementById("v1Tags");
+      tagsEl.innerHTML = (p.tags || "").split(/[,，]/).map((s) => s.trim()).filter(Boolean)
+        .map((t) => `<span class="v1-tag">${esc(t)}</span>`).join("");
+
+      document.getElementById("v1PrivateCount").textContent = p.privateCount;
+
+      const fb = document.getElementById("v1FriendBadge");
+      fb.textContent = p.friendBadge;
+      fb.style.display = p.friendBadge ? "inline-flex" : "none";
+
+      const mb = document.getElementById("v1MsgBadge");
+      mb.textContent = p.msgBadge;
+      mb.classList.toggle("hidden", !String(p.msgBadge || "").trim());
+
+      document.getElementById("v1WorksGrid").innerHTML = p.works.map((w) => {
+        const src = objUrls[w.coverKey] || ART[w.defaultArt] || ART.vlogDay;
+        if (w.isDraft) {
+          return `
+            <div class="v1-cell" onclick="phoneToast('草稿箱·${esc(p.draftCount)}')">
+              <img src="${src}" alt="草稿箱" />
+              <div class="v1-cell-scrim"></div>
+              <div class="v1-badge-draft">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+                草稿箱·${esc(p.draftCount)}
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="v1-cell" onclick="phoneToast('${esc(w.title)}')">
+            <img src="${src}" alt="${esc(w.title)}" />
+            <div class="v1-cell-scrim"></div>
+            ${w.pinned ? `<div class="v1-badge-pin">置顶</div>` : ""}
+            <div class="v1-cell-title">${esc(w.title)}</div>
+            <div class="v1-cell-views tabular">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 4l14 8-14 8V4z"/></svg>
+              <span>${esc(w.views)}</span>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    /* =========================================================
+       V2 Render (2A Analytics + 2B Warm Comments)
+    ========================================================= */
+    function setV2Sub(sub) {
+      state.v2.subView = sub;
+      document.getElementById("v2SubA").classList.toggle("active", sub === "2a");
+      document.getElementById("v2SubB").classList.toggle("active", sub === "2b");
+      updateStatusBar();
+      const vid = document.getElementById("v2BgVideo");
+      if (sub === "2b") {
+        const vSrc = objUrls["v2_video"] || state.v2.videoUrl;
+        if (vSrc && vid) { vid.muted = !!state.v2.muted; vid.play().catch(() => {}); }
+      } else if (vid) {
+        vid.pause();
+      }
+      saveState();
+      if (currentDirTab === "v2") renderDirector();
+    }
+
+    function renderV2() {
+      const d = state.v2;
+      document.getElementById("v2SubA").classList.toggle("active", d.subView === "2a");
+      document.getElementById("v2SubB").classList.toggle("active", d.subView === "2b");
+
+      const poster = objUrls["v2_cover"] || (mediaMeta["v2_video"] && mediaMeta["v2_video"].posterDataUrl) || ART.courtyardDog;
+      document.getElementById("v2ThumbImg").src = poster;
+      document.getElementById("v2Title").textContent = d.title;
+      document.getElementById("v2Meta").textContent = d.meta;
+      document.getElementById("v2InsightText").textContent = d.insight;
+
+      const m = d.metrics;
+      document.getElementById("v2MetricsGrid").innerHTML = [
+        ["播放量", m.plays, m.playsSub],
+        ["点赞量", m.likes, m.likesSub],
+        ["评论量", m.comments, m.commentsSub],
+        ["分享量", m.shares, m.sharesSub],
+        ["收藏量", m.collects, m.collectsSub],
+        ["涨粉数", m.newFans, m.newFansSub]
+      ].map(([lbl, val, sub]) => `
+        <div class="v2a-metric">
+          <span class="v2a-m-lbl">${lbl}</span>
+          <span class="v2a-m-val">${esc(val)}</span>
+          <span class="v2a-m-sub">${esc(sub)}</span>
+        </div>`).join("");
+
+      const q = d.quality;
+      document.getElementById("v2QualityGrid").innerHTML = [
+        ["完播率", q.finish], ["平均播放", q.avgSec], ["5秒完播", q.sec5], ["2秒跳出", q.skip2]
+      ].map(([l, v]) => `<div><div class="v2a-q-val">${esc(v)}</div><div class="v2a-q-lbl">${l}</div></div>`).join("");
+
+      // Smooth Hourly Play Trend SVG
+      document.getElementById("v2TrendChartWrap").innerHTML = `
+        <svg viewBox="0 0 330 112" width="100%" height="112" style="display:block;overflow:visible;">
+          <defs>
+            <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FE2C55" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#FE2C55" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#ECEEF2" stroke-width="1" stroke-dasharray="3 3">
+            <line x1="0" y1="16" x2="330" y2="16"/>
+            <line x1="0" y1="48" x2="330" y2="48"/>
+            <line x1="0" y1="80" x2="330" y2="80"/>
+          </g>
+          <path d="M 4 86 C 48 84, 72 80, 112 72 C 154 62, 186 48, 224 38 C 260 28, 290 19, 326 11 L 326 90 L 4 90 Z" fill="url(#trendGrad)"/>
+          <path d="M 4 86 C 48 84, 72 80, 112 72 C 154 62, 186 48, 224 38 C 260 28, 290 19, 326 11" fill="none" stroke="#FE2C55" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="326" cy="11" r="4" fill="#FE2C55" stroke="#FFFFFF" stroke-width="1.8"/>
+          <g fill="#9A9BA4" font-size="9.5" font-family="PingFang SC, sans-serif">
+            <text x="0" y="106">18:00</text>
+            <text x="64" y="106">22:00</text>
+            <text x="128" y="106">02:00</text>
+            <text x="192" y="106">06:00</text>
+            <text x="252" y="106">10:00</text>
+            <text x="308" y="106" fill="#FE2C55" font-weight="600">现在</text>
+          </g>
+        </svg>`;
+
+      document.getElementById("v2SourcesWrap").innerHTML = d.sources.map((s) => `
+        <div class="v2a-src-row">
+          <span class="v2a-src-lbl">${esc(s.label)}</span>
+          <div class="v2a-src-track"><div class="v2a-src-fill" style="width:${s.pct}%"></div></div>
+          <span class="v2a-src-pct">${s.pct}%</span>
+        </div>`).join("");
+
+      document.getElementById("v2GotoCommentsBtn").textContent = `查看评论区 (${d.metrics.comments})`;
+
+      // Sub-view 2B
+      const vSrc = objUrls["v2_video"] || d.videoUrl || "";
+      const vid = document.getElementById("v2BgVideo");
+      const fb = document.getElementById("v2BgFallback");
+      if (vSrc) {
+        if (vid.getAttribute("data-src") !== vSrc) { vid.src = vSrc; vid.setAttribute("data-src", vSrc); }
+        vid.muted = !!d.muted;
+        vid.style.display = "block";
+        fb.style.display = "none";
+        if (d.subView === "2b") vid.play().catch(() => {});
+      } else {
+        vid.style.display = "none";
+        fb.style.display = "block";
+        fb.src = poster;
+      }
+
+      document.getElementById("v2CommentSheet").style.height = d.drawerHeight + "%";
+      document.getElementById("v2BackDataBtn").classList.toggle("hidden", !d.showBackDataBtn);
+      document.getElementById("v2CommentCountTitle").textContent = `${d.metrics.comments}条评论`;
+      document.getElementById("v2CommentsList").innerHTML = renderCommentRowsHtml(d.comments, "v2");
+      updateStatusBar();
+    }
+
+    /* =========================================================
+       V3 Render (Viewer POV 2 Swipeable Videos, Msg Badge = 2)
+    ========================================================= */
+    function renderV3() {
+      const d = state.v3;
+      const mb = document.getElementById("v3MsgBadge");
+      mb.textContent = d.msgBadge;
+      mb.classList.toggle("hidden", !String(d.msgBadge || "").trim());
+
+      const feed = document.getElementById("v3Feed");
+      feed.innerHTML = d.videos.map((v, i) => {
+        const vSrc = objUrls[v.mediaKey] || v.videoUrl || "";
+        const poster = (mediaMeta[v.mediaKey] && mediaMeta[v.mediaKey].posterDataUrl) || ART[v.defaultArt];
+        const avSrc = objUrls[v.avatarKey] || ART[v.defaultAvatar];
+        return `
+          <div class="v3-slide" data-idx="${i}">
+            <div class="v3-media" onclick="toggleV3SlidePlay(${i}, this)">
+              ${vSrc
+                ? `<video src="${vSrc}" poster="${poster}" playsinline webkit-playsinline loop></video>`
+                : `<img src="${poster}" alt="${esc(v.author)}" />`}
+            </div>
+            <div class="v3-top-scrim"></div>
+            <div class="v3-scrim"></div>
+            <svg class="video-pause-glyph" style="top:46%" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+
+            <div class="v3-rail">
+              <div class="v3-av-box">
+                <img class="v3-av-img" src="${avSrc}" alt="${esc(v.author)}" />
+                <button class="v3-follow-btn ${v.followed ? "followed" : ""}" onclick="event.stopPropagation();toggleV3Follow(${i})">${v.followed ? "✓" : "+"}</button>
+              </div>
+              <div class="v3-rail-btn" onclick="event.stopPropagation();toggleV3Action(${i}, 'liked')">
+                <svg width="31" height="31" viewBox="0 0 24 24" fill="${v.liked ? "#FE2C55" : "#FFFFFF"}"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <span class="tabular">${esc(v.likes)}</span>
+              </div>
+              <div class="v3-rail-btn" onclick="event.stopPropagation();openV3Comments(${i})">
+                <svg width="29" height="29" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M20 2H4a2 2 0 00-2 2v12a2 2 0 002 2h4l4 4 4-4h4a2 2 0 002-2V4a2 2 0 00-2-2z"/></svg>
+                <span class="tabular">${esc(v.comments)}</span>
+              </div>
+              <div class="v3-rail-btn" onclick="event.stopPropagation();toggleV3Action(${i}, 'starred')">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="${v.starred ? "#FACE15" : "#FFFFFF"}"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span class="tabular">${esc(v.stars)}</span>
+              </div>
+              <div class="v3-rail-btn" onclick="event.stopPropagation();phoneToast('已复制分享链接')">
+                <svg width="29" height="29" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/></svg>
+                <span class="tabular">${esc(v.shares)}</span>
+              </div>
+              <div class="v3-vinyl"><img src="${avSrc}" alt="disc" /></div>
+            </div>
+
+            <div class="v3-info">
+              <div class="v3-author">@${esc(v.author)}</div>
+              <div class="v3-caption">${esc(v.caption)}</div>
+              <div class="v3-sound">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-2a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>${esc(v.music)}</span>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+
+      feed.onscroll = () => {
+        const h = feed.clientHeight || 1;
+        const idx = Math.round(feed.scrollTop / h);
+        if (idx !== d.activeIndex && (idx === 0 || idx === 1)) {
+          d.activeIndex = idx;
+          playActiveV3Video();
+        }
+      };
+
+      setTimeout(() => {
+        const target = feed.querySelector(`.v3-slide[data-idx="${d.activeIndex}"]`);
+        if (target) target.scrollIntoView({ behavior: "instant" });
+        playActiveV3Video();
+      }, 20);
+
+      document.getElementById("v3MuteChip").classList.toggle("show", !!d.muted);
+    }
+
+    function playActiveV3Video() {
+      const feed = document.getElementById("v3Feed");
+      const slides = feed.querySelectorAll(".v3-slide");
+      const fill = document.getElementById("v3ProgressFill");
+      slides.forEach((sl, i) => {
+        const vid = sl.querySelector("video");
+        if (!vid) return;
+        vid.ontimeupdate = () => {
+          if (i === state.v3.activeIndex && vid.duration) {
+            fill.style.width = ((vid.currentTime / vid.duration) * 100) + "%";
+          }
+        };
+        if (i === state.v3.activeIndex) {
+          sl.classList.remove("paused");
+          vid.muted = !!state.v3.muted;
+          vid.play().catch(() => {
+            vid.muted = true;
+            state.v3.muted = true;
+            document.getElementById("v3MuteChip").classList.add("show");
+            vid.play().catch(() => {});
+          });
+        } else {
+          vid.pause();
+        }
+      });
+    }
+
+    function goV3Slide(idx) {
+      state.v3.activeIndex = idx;
+      const slide = document.querySelector(`#v3Feed .v3-slide[data-idx="${idx}"]`);
+      if (slide) slide.scrollIntoView({ behavior: "smooth" });
+      playActiveV3Video();
+      saveState();
+      if (currentDirTab === "v3") renderDirector();
+    }
+
+    function toggleV3SlidePlay(idx, el) {
+      const sl = el.closest(".v3-slide");
+      const v = sl.querySelector("video");
+      const paused = sl.classList.toggle("paused");
+      if (v) paused ? v.pause() : v.play().catch(() => {});
+    }
+
+    function toggleV3Sound(unmute) {
+      state.v3.muted = unmute ? false : !state.v3.muted;
+      document.getElementById("v3MuteChip").classList.toggle("show", !!state.v3.muted);
+      playActiveV3Video();
+      saveState();
+      if (currentDirTab === "v3") renderDirector();
+    }
+
+    function toggleV3Follow(i) {
+      state.v3.videos[i].followed = !state.v3.videos[i].followed;
+      renderV3();
+      saveState();
+    }
+
+    function toggleV3Action(i, field) {
+      state.v3.videos[i][field] = !state.v3.videos[i][field];
+      renderV3();
+      saveState();
+    }
+
+    function openV3Comments(i) {
+      const v = state.v3.videos[i];
+      document.getElementById("v3CommentTitle").textContent = `${v.comments}条评论`;
+      document.getElementById("v3CommentsList").innerHTML = (v.commentItems || []).map((c, ci) => `
+        <div class="c-row">
+          <div class="c-avatar" style="background:${AVATAR_COLORS[ci % AVATAR_COLORS.length]}">${esc(c.user.charAt(0))}</div>
+          <div class="c-body">
+            <div class="c-name">${esc(c.user)}</div>
+            <div class="c-text">${esc(c.text)}</div>
+            <div class="c-meta"><span>${esc(c.time)} · ${esc(c.ip)}</span></div>
+          </div>
+          <div class="c-like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span class="tabular">${c.likes}</span></div>
+        </div>`).join("");
+      document.getElementById("v3CommentSheet").classList.remove("closed");
+    }
+
+    function closeV3Comments() {
+      document.getElementById("v3CommentSheet").classList.add("closed");
+    }
+
+    /* =========================================================
+       V4 Render (Storm Comments + Adjustable Exposed Top Video)
+    ========================================================= */
+    function renderV4() {
+      const d = state.v4;
+      const vSrc = objUrls["v4_video"] || d.videoUrl || "";
+      const vid = document.getElementById("v4BgVideo");
+      const fb = document.getElementById("v4BgFallback");
+      const poster = (mediaMeta["v4_video"] && mediaMeta["v4_video"].posterDataUrl) || ART.v4Bg;
+
+      if (vSrc) {
+        if (vid.getAttribute("data-src") !== vSrc) { vid.src = vSrc; vid.setAttribute("data-src", vSrc); }
+        vid.muted = !!d.muted;
+        vid.style.display = "block";
+        fb.style.display = "none";
+        vid.play().catch(() => {});
+      } else {
+        vid.style.display = "none";
+        fb.style.display = "block";
+        fb.src = poster;
+      }
+
+      const exposed = Math.max(15, Math.min(50, parseInt(d.exposedPct, 10) || 30));
+      document.getElementById("v4CommentSheet").style.height = (100 - exposed) + "%";
+      document.getElementById("v4PauseGlyph").style.top = (exposed / 2) + "%";
+      document.getElementById("v4SortPill").textContent = d.sortLabel || "热度";
+
+      const cnt = surgeDisplayCount !== null ? surgeDisplayCount : d.totalCount;
+      document.getElementById("v4CommentCountTitle").textContent = `${Number(cnt).toLocaleString()}条评论`;
+
+      const listToShow = surgeVisibleComments !== null ? surgeVisibleComments : d.comments;
+      document.getElementById("v4CommentsList").innerHTML = renderCommentRowsHtml(listToShow, "v4");
+      updateStatusBar();
+    }
+
+    function toggleV4Drawer(open) {
+      document.getElementById("v4CommentSheet").classList.toggle("closed", !open);
+      document.getElementById("v4ReopenBtn").classList.toggle("show", !open && !state.v4.hideCornerBadge);
+    }
+
+    function toggleBgVideoPlay(ver) {
+      const stage = document.getElementById(ver + "VideoStage");
+      const vid = document.getElementById(ver + "BgVideo");
+      const paused = stage.classList.toggle("paused");
+      if (vid && vid.style.display !== "none") {
+        paused ? vid.pause() : vid.play().catch(() => {});
+      }
+    }
+
+    /* Live Surge Auto-Pop Simulation for Shot 84 / 85 */
+    function startSurge() {
+      stopSurge();
+      const all = state.v4.comments;
+      if (all.length <= 4) { phoneToast("请先保留至少5条评论"); return; }
+
+      surgeRunning = true;
+      // Show initial 4 calm-ish bottom items, pop remaining one by one on top
+      const initial = all.slice(-4).map((c) => ({ ...c, _pop: false }));
+      const queue = all.slice(0, all.length - 4).reverse();
+      surgeVisibleComments = initial;
+      surgeDisplayCount = Math.max(1248, state.v4.totalCount - queue.length * 198);
+      renderV4();
+
+      const speed = parseInt(state.v4.surgeSpeedMs, 10) || 900;
+      const step = () => {
+        if (!queue.length) {
+          surgeDisplayCount = state.v4.totalCount;
+          surgeRunning = false;
+          renderV4();
+          if (currentDirTab === "v4") renderDirector();
+          return;
+        }
+        const next = { ...queue.shift(), _pop: true };
+        surgeVisibleComments = [next, ...surgeVisibleComments];
+        surgeDisplayCount = Math.min(state.v4.totalCount, surgeDisplayCount + Math.floor(140 + Math.random() * 110));
+        renderV4();
+        const sc = document.getElementById("v4CommentsList");
+        if (sc) sc.scrollTop = 0;
+        surgeTimer = setTimeout(step, speed);
+      };
+      surgeTimer = setTimeout(step, speed);
+      if (currentDirTab === "v4") renderDirector();
+    }
+
+    function stopSurge() {
+      if (surgeTimer) { clearTimeout(surgeTimer); surgeTimer = null; }
+      surgeRunning = false;
+    }
+
+    function resetSurgeStatic() {
+      stopSurge();
+      surgeVisibleComments = null;
+      surgeDisplayCount = null;
+      renderV4();
+      if (currentDirTab === "v4") renderDirector();
+    }
+
+    /* Shared Comment HTML Renderer */
+    function renderCommentRowsHtml(list, scope) {
+      return (list || []).map((c, idx) => {
+        const bg = AVATAR_COLORS[idx % AVATAR_COLORS.length];
+        const repliesHtml = (c.replies && c.replies.length)
+          ? `<div class="c-replies">${c.replies.map((r, ri) => `
+              <div class="c-reply-row">
+                <div class="c-avatar" style="background:${AVATAR_COLORS[(idx + ri + 3) % AVATAR_COLORS.length]}">${esc((r.user || "友").charAt(0))}</div>
+                <div class="c-body">
+                  <div class="c-name">${esc(r.user)}</div>
+                  <div class="c-text">${esc(r.text)}</div>
+                  <div class="c-meta"><span>${esc(r.time || "")} · ${esc(r.ip || "")}</span><span class="c-reply-lbl">回复</span></div>
+                </div>
+              </div>`).join("")}</div>`
+          : "";
+        return `
+          <div class="c-row ${c._pop ? "pop-in" : ""}">
+            <div class="c-avatar" style="background:${bg}">${esc((c.user || "友").charAt(0))}</div>
+            <div class="c-body">
+              <div class="c-name">${esc(c.user)}</div>
+              <div class="c-text">${esc(c.text)}</div>
+              <div class="c-meta">
+                <span>${esc(c.time)} · ${esc(c.ip)}</span>
+                <span class="c-reply-lbl">回复</span>
+              </div>
+              ${repliesHtml}
+            </div>
+            <div class="c-like ${c.liked ? "liked" : ""}" onclick="toggleCommentLike('${scope}', '${c.id}')">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="${c.liked ? "#FE2C55" : "none"}" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span class="tabular">${c.likes}</span>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function toggleCommentLike(scope, cid) {
+      const list = scope === "v2" ? state.v2.comments : state.v4.comments;
+      const item = list.find((x) => x.id === cid);
+      if (!item) return;
+      item.liked = !item.liked;
+      item.likes = Math.max(0, (parseInt(item.likes, 10) || 0) + (item.liked ? 1 : -1));
+      if (scope === "v2") renderV2();
+      else {
+        if (surgeVisibleComments) {
+          const s = surgeVisibleComments.find((x) => x.id === cid);
+          if (s) { s.liked = item.liked; s.likes = item.likes; }
+        }
+        renderV4();
+      }
+      saveState();
+    }
+
+    /* =========================================================
+       Director Panel Render (Context-Aware per Tab)
+    ========================================================= */
+    function mediaSlotHtml(key, label, sub, isVideo) {
+      const meta = mediaMeta[key];
+      const accept = isVideo ? "video/*,.mp4,.mov,.webm,.m4v" : "image/*";
+      const handler = isVideo ? `saveLocalVideo('${key}', this.files[0])` : `saveLocalImage('${key}', this.files[0])`;
+      return `
+        <label class="upload-slot">
+          <input type="file" accept="${accept}" style="display:none" onchange="if(this.files[0]) ${handler}; this.value='';" />
+          <span class="upload-slot-main">＋ ${label}</span>
+          <span class="upload-slot-sub">${sub}</span>
+        </label>
+        ${meta ? `
+          <div class="media-meta-box">
+            <span class="media-meta-name">${esc(meta.name)}</span>
+            <span class="tabular" style="color:var(--studio-muted);flex-shrink:0;">${fmtBytes(meta.size)}</span>
+            <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="removeLocalMedia('${key}')">删除</button>
+          </div>` : ""}`;
+    }
+
+    function renderDirector() {
+      const body = document.getElementById("dirBody");
+
+      if (currentDirTab === "v1") {
+        const p = state.v1;
+        body.innerHTML = `
+          <div class="card">
+            <div class="card-title">消息红点（镜29核心）</div>
+            <div class="field">
+              <label class="lbl">底部「消息」红点文字（留空则隐藏）</label>
+              <input class="inp" value="${escAttr(p.msgBadge)}" oninput="state.v1.msgBadge=this.value;renderV1();saveState();" placeholder="99+" />
+              <div class="chip-row">
+                <button class="btn" onclick="setV1Msg('99+')">99+</button>
+                <button class="btn" onclick="setV1Msg('12')">12</button>
+                <button class="btn" onclick="setV1Msg('2')">2</button>
+                <button class="btn" onclick="setV1Msg('')">隐藏</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">主页基础资料</div>
+            <div class="row-2">
+              <div class="field"><label class="lbl">昵称</label><input class="inp" value="${escAttr(p.nickname)}" oninput="state.v1.nickname=this.value;renderV1();saveState();" /></div>
+              <div class="field"><label class="lbl">抖音号</label><input class="inp" value="${escAttr(p.douyinId)}" oninput="state.v1.douyinId=this.value;renderV1();saveState();" /></div>
+            </div>
+            <div class="row-3">
+              <div class="field"><label class="lbl">新访客</label><input class="inp" value="${escAttr(p.visitors)}" oninput="state.v1.visitors=this.value;renderV1();saveState();" /></div>
+              <div class="field"><label class="lbl">私密数</label><input class="inp" value="${escAttr(p.privateCount)}" oninput="state.v1.privateCount=this.value;renderV1();saveState();" /></div>
+              <div class="field"><label class="lbl">草稿数</label><input class="inp" value="${escAttr(p.draftCount)}" oninput="state.v1.draftCount=this.value;renderV1();saveState();" /></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label class="lbl">获赞</label><input class="inp" value="${escAttr(p.likes)}" oninput="state.v1.likes=this.value;renderV1();saveState();" /></div>
+              <div class="field"><label class="lbl">互关</label><input class="inp" value="${escAttr(p.mutual)}" oninput="state.v1.mutual=this.value;renderV1();saveState();" /></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label class="lbl">关注</label><input class="inp" value="${escAttr(p.following)}" oninput="state.v1.following=this.value;renderV1();saveState();" /></div>
+              <div class="field"><label class="lbl">粉丝</label><input class="inp" value="${escAttr(p.followers)}" oninput="state.v1.followers=this.value;renderV1();saveState();" /></div>
+            </div>
+            <div class="field"><label class="lbl">简介（支持换行）</label><textarea class="txt" oninput="state.v1.bio=this.value;renderV1();saveState();">${esc(p.bio)}</textarea></div>
+            <div class="row-2">
+              <div class="field"><label class="lbl">标签（逗号分隔）</label><input class="inp" value="${escAttr(p.tags)}" oninput="state.v1.tags=this.value;renderV1();saveState();" /></div>
+              <div class="field"><label class="lbl">音乐挂件</label><input class="inp" value="${escAttr(p.music)}" oninput="state.v1.music=this.value;renderV1();saveState();" /></div>
+            </div>
+            <div class="chip-row">
+              <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" ${p.showMusic ? "checked" : ""} onchange="state.v1.showMusic=this.checked;renderV1();saveState();" />显示音乐</label>
+              <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" ${p.showAvatarPlus ? "checked" : ""} onchange="state.v1.showAvatarPlus=this.checked;renderV1();saveState();" />头像绿+</label>
+              <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" ${p.showNameBadge ? "checked" : ""} onchange="state.v1.showNameBadge=this.checked;renderV1();saveState();" />昵称红点</label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">头像与头图上传</div>
+            <div class="field">${mediaSlotHtml("v1_avatar", "上传头像", "IndexedDB 本地保存", false)}</div>
+            <div class="field">${mediaSlotHtml("v1_hero", "上传主页背景头图", "建议横图或 3:2 氛围图", false)}</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">3×2 作品网格（不含周爷爷与药膳）</div>
+            ${p.works.map((w, i) => `
+              <div class="c-edit-card">
+                <div class="c-edit-head">
+                  <b style="font-size:11.5px;">${w.isDraft ? "第1格：草稿箱" : `第${i + 1}格${w.pinned ? "（置顶）" : ""}`}</b>
+                  <label class="btn" style="padding:3px 7px;font-size:10.5px;cursor:pointer;">
+                    换封面<input type="file" accept="image/*" style="display:none" onchange="if(this.files[0]) saveLocalImage('${w.coverKey}', this.files[0])" />
+                  </label>
+                </div>
+                ${w.isDraft ? "" : `
+                  <div class="row-2">
+                    <input class="inp" value="${escAttr(w.title)}" oninput="state.v1.works[${i}].title=this.value;renderV1();saveState();" placeholder="标题" />
+                    <input class="inp" value="${escAttr(w.views)}" oninput="state.v1.works[${i}].views=this.value;renderV1();saveState();" placeholder="播放量" />
+                  </div>`}
+              </div>`).join("")}
+          </div>`;
+      } else if (currentDirTab === "v2") {
+        const d = state.v2;
+        body.innerHTML = `
+          <div class="seg-2">
+            <button class="seg-btn ${d.subView === "2a" ? "active" : ""}" onclick="setV2Sub('2a')">2A 作品后台数据</button>
+            <button class="seg-btn ${d.subView === "2b" ? "active" : ""}" onclick="setV2Sub('2b')">2B 爷爷视频评论区</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">周爷爷赶狗护花视频</div>
+            ${mediaSlotHtml("v2_video", "上传本地小视频（自动截首帧）", "MP4 / MOV / WebM · IndexedDB 持久化", true)}
+            <div class="chip-row">
+              <button class="btn" onclick="toggleBgVideoPlay('v2')">播放/暂停</button>
+              <button class="btn" onclick="state.v2.muted=!state.v2.muted;renderV2();saveState();renderDirector();">${d.muted ? "静音中（点开声音）" : "外放声音中"}</button>
+              <label class="btn" style="cursor:pointer;">自定义封面<input type="file" accept="image/*" style="display:none" onchange="if(this.files[0]) saveLocalImage('v2_cover', this.files[0])" /></label>
+            </div>
+          </div>
+
+          ${d.subView === "2a" ? `
+            <div class="card">
+              <div class="card-title">作品信息与高亮条</div>
+              <div class="field"><label class="lbl">标题</label><input class="inp" value="${escAttr(d.title)}" oninput="state.v2.title=this.value;renderV2();saveState();" /></div>
+              <div class="field"><label class="lbl">发布时间/时长</label><input class="inp" value="${escAttr(d.meta)}" oninput="state.v2.meta=this.value;renderV2();saveState();" /></div>
+              <div class="field"><label class="lbl">粉色提示条</label><input class="inp" value="${escAttr(d.insight)}" oninput="state.v2.insight=this.value;renderV2();saveState();" /></div>
+            </div>
+            <div class="card">
+              <div class="card-title">6项核心数据</div>
+              <div class="row-2">
+                <div class="field"><label class="lbl">播放量</label><input class="inp" value="${escAttr(d.metrics.plays)}" oninput="state.v2.metrics.plays=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">点赞量</label><input class="inp" value="${escAttr(d.metrics.likes)}" oninput="state.v2.metrics.likes=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">评论量</label><input class="inp" value="${escAttr(d.metrics.comments)}" oninput="state.v2.metrics.comments=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">分享量</label><input class="inp" value="${escAttr(d.metrics.shares)}" oninput="state.v2.metrics.shares=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">收藏量</label><input class="inp" value="${escAttr(d.metrics.collects)}" oninput="state.v2.metrics.collects=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">涨粉数</label><input class="inp" value="${escAttr(d.metrics.newFans)}" oninput="state.v2.metrics.newFans=this.value;renderV2();saveState();" /></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">4项播放质量</div>
+              <div class="row-2">
+                <div class="field"><label class="lbl">完播率</label><input class="inp" value="${escAttr(d.quality.finish)}" oninput="state.v2.quality.finish=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">平均播放</label><input class="inp" value="${escAttr(d.quality.avgSec)}" oninput="state.v2.quality.avgSec=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">5秒完播</label><input class="inp" value="${escAttr(d.quality.sec5)}" oninput="state.v2.quality.sec5=this.value;renderV2();saveState();" /></div>
+                <div class="field"><label class="lbl">2秒跳出</label><input class="inp" value="${escAttr(d.quality.skip2)}" oninput="state.v2.quality.skip2=this.value;renderV2();saveState();" /></div>
+              </div>
+            </div>
+          ` : `
+            <div class="card">
+              <div class="card-title">评论抽屉设置</div>
+              <div class="field">
+                <label class="lbl">抽屉高度：<b class="tabular">${d.drawerHeight}%</b></label>
+                <input type="range" min="50" max="82" value="${d.drawerHeight}" style="width:100%" oninput="state.v2.drawerHeight=this.value;renderV2();saveState();this.previousElementSibling.querySelector('b').textContent=this.value+'%';" />
+              </div>
+              <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+                <input type="checkbox" ${d.showBackDataBtn ? "checked" : ""} onchange="state.v2.showBackDataBtn=this.checked;renderV2();saveState();" />
+                显示左上角「&lt; 数据」返回按钮
+              </label>
+            </div>
+            <div class="card">
+              <div class="card-title">暖评列表 (${d.comments.length}) <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="addComment('v2')">+ 新增</button></div>
+              ${d.comments.map((c, i) => `
+                <div class="c-edit-card">
+                  <div class="c-edit-head">
+                    <input class="inp" style="width:46%" value="${escAttr(c.user)}" oninput="state.v2.comments[${i}].user=this.value;renderV2();saveState();" />
+                    <input class="inp tabular" style="width:26%" value="${escAttr(c.likes)}" oninput="state.v2.comments[${i}].likes=parseInt(this.value,10)||0;renderV2();saveState();" />
+                    <button class="btn" style="padding:4px 7px;font-size:11px;" onclick="delComment('v2', ${i})">删</button>
+                  </div>
+                  <input class="inp" value="${escAttr(c.text)}" oninput="state.v2.comments[${i}].text=this.value;renderV2();saveState();" />
+                </div>`).join("")}
+            </div>
+          `}`;
+      } else if (currentDirTab === "v3") {
+        const d = state.v3;
+        body.innerHTML = `
+          <div class="card">
+            <div class="card-title">视角切换与音频控制（镜55）</div>
+            <div class="seg-2">
+              <button class="seg-btn ${d.activeIndex === 0 ? "active" : ""}" onclick="goV3Slide(0)">第1条：许今仙人掌</button>
+              <button class="seg-btn ${d.activeIndex === 1 ? "active" : ""}" onclick="goV3Slide(1)">第2条：别人药膳</button>
+            </div>
+            <div class="row-2" style="align-items:end;">
+              <div class="field" style="margin:0;">
+                <label class="lbl">底部「消息」红点</label>
+                <input class="inp" value="${escAttr(d.msgBadge)}" oninput="state.v3.msgBadge=this.value;renderV3();saveState();" />
+              </div>
+              <button class="btn ${d.muted ? "" : "btn-sage"}" style="height:31px;" onclick="toggleV3Sound()">${d.muted ? "🔇 声音已静音" : "🔊 外放声音已开启"}</button>
+            </div>
+          </div>
+
+          ${d.videos.map((v, i) => `
+            <div class="card">
+              <div class="card-title">第 ${i + 1} 条：@${esc(v.author)}</div>
+              <div class="field">${mediaSlotHtml(v.mediaKey, i === 0 ? "上传许今仙人掌视频" : "上传别人的药膳视频", "支持本地小视频 · 刷新保留", true)}</div>
+              <div class="row-2">
+                <div class="field"><label class="lbl">博主昵称</label><input class="inp" value="${escAttr(v.author)}" oninput="state.v3.videos[${i}].author=this.value;renderV3();saveState();" /></div>
+                <div class="field"><label class="lbl">关注状态</label>
+                  <button class="btn btn-block" onclick="toggleV3Follow(${i});renderDirector();">${v.followed ? "已关注 ✓" : "未关注 +"}</button>
+                </div>
+              </div>
+              <div class="field"><label class="lbl">文案</label><textarea class="txt" oninput="state.v3.videos[${i}].caption=this.value;renderV3();saveState();">${esc(v.caption)}</textarea></div>
+              <div class="row-2">
+                <div class="field"><label class="lbl">点赞</label><input class="inp" value="${escAttr(v.likes)}" oninput="state.v3.videos[${i}].likes=this.value;renderV3();saveState();" /></div>
+                <div class="field"><label class="lbl">评论</label><input class="inp" value="${escAttr(v.comments)}" oninput="state.v3.videos[${i}].comments=this.value;renderV3();saveState();" /></div>
+                <div class="field"><label class="lbl">收藏</label><input class="inp" value="${escAttr(v.stars)}" oninput="state.v3.videos[${i}].stars=this.value;renderV3();saveState();" /></div>
+                <div class="field"><label class="lbl">分享</label><input class="inp" value="${escAttr(v.shares)}" oninput="state.v3.videos[${i}].shares=this.value;renderV3();saveState();" /></div>
+              </div>
+            </div>`).join("")}`;
+      } else if (currentDirTab === "v4") {
+        const d = state.v4;
+        body.innerHTML = `
+          <div class="card">
+            <div class="card-title">V4 背景视频（提前拍好直接拖入）</div>
+            ${mediaSlotHtml("v4_video", "上传 V4 露出背景视频", "自动循环播放 · 可静音或开声", true)}
+            <div class="field" style="margin-top:8px;">
+              <label class="lbl">顶部露出视频高度：<b class="tabular">${d.exposedPct}%</b>（抽屉占 ${100 - d.exposedPct}%）</label>
+              <input type="range" min="15" max="50" value="${d.exposedPct}" style="width:100%" oninput="state.v4.exposedPct=this.value;renderV4();saveState();this.previousElementSibling.querySelector('b').textContent=this.value+'%';" />
+            </div>
+            <div class="chip-row">
+              <button class="btn" onclick="toggleBgVideoPlay('v4')">播放/暂停</button>
+              <button class="btn" onclick="state.v4.muted=!state.v4.muted;renderV4();saveState();renderDirector();">${d.muted ? "🔇 静音" : "🔊 有声"}</button>
+              <label style="font-size:11px;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" ${d.hideStatusBar ? "checked" : ""} onchange="state.v4.hideStatusBar=this.checked;renderV4();saveState();" />隐藏状态栏</label>
+            </div>
+          </div>
+
+          <div class="card" style="background:#FFF9FA;border-color:#F5D2DA;">
+            <div class="card-title">⚡ 模拟评论飙升（镜84/85录屏神器）</div>
+            <div class="row-2" style="margin-bottom:7px;">
+              <div class="field" style="margin:0;">
+                <label class="lbl">总评论数基准</label>
+                <input class="inp tabular" value="${escAttr(d.totalCount)}" oninput="state.v4.totalCount=parseInt(this.value,10)||0;surgeDisplayCount=null;renderV4();saveState();" />
+              </div>
+              <div class="field" style="margin:0;">
+                <label class="lbl">弹出速度</label>
+                <select class="sel" onchange="state.v4.surgeSpeedMs=this.value;saveState();">
+                  <option value="1800" ${Number(d.surgeSpeedMs) === 1800 ? "selected" : ""}>慢 1.8s</option>
+                  <option value="900" ${Number(d.surgeSpeedMs) === 900 ? "selected" : ""}>中 0.9s</option>
+                  <option value="400" ${Number(d.surgeSpeedMs) === 400 ? "selected" : ""}>快 0.4s</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2">
+              <button class="btn btn-pink" onclick="${surgeRunning ? "stopSurge();renderDirector();" : "startSurge();"}">${surgeRunning ? "■ 停止弹出" : "▶ 自动弹出新评论"}</button>
+              <button class="btn" onclick="resetSurgeStatic()">重置静态全表</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">爆雷评论列表 (${d.comments.length}) <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="addComment('v4')">+ 新增</button></div>
+            ${d.comments.map((c, i) => `
+              <div class="c-edit-card">
+                <div class="c-edit-head">
+                  <input class="inp" style="width:40%" value="${escAttr(c.user)}" oninput="state.v4.comments[${i}].user=this.value;renderV4();saveState();" />
+                  <input class="inp tabular" style="width:22%" value="${escAttr(c.likes)}" oninput="state.v4.comments[${i}].likes=parseInt(this.value,10)||0;renderV4();saveState();" />
+                  <button class="btn" style="padding:3px 6px;font-size:10px;" onclick="moveComment(${i},-1)">↑</button>
+                  <button class="btn" style="padding:3px 6px;font-size:10px;" onclick="moveComment(${i},1)">↓</button>
+                  <button class="btn" style="padding:3px 6px;font-size:10px;" onclick="delComment('v4',${i})">删</button>
+                </div>
+                <input class="inp" value="${escAttr(c.text)}" oninput="state.v4.comments[${i}].text=this.value;renderV4();saveState();" />
+              </div>`).join("")}
+          </div>`;
+      } else if (currentDirTab === "export") {
+        const base = window.location.origin + window.location.pathname;
+        const links = [
+          ["V1 主页（纯净）", `${base}?v=v1&clean=1`],
+          ["V2 数据/暖评（纯净）", `${base}?v=v2&clean=1`],
+          ["V3 他人视角（纯净）", `${base}?v=v3&clean=1`],
+          ["V4 爆雷评论（纯净）", `${base}?v=v4&clean=1`]
+        ];
+        body.innerHTML = `
+          <div class="card">
+            <div class="card-title">各分镜纯净直达链接（一键复制）</div>
+            ${links.map(([label, url]) => `
+              <div class="url-item">
+                <div style="min-width:0;flex:1;">
+                  <div style="font-weight:600;color:var(--studio-ink);margin-bottom:1px;">${label}</div>
+                  <div class="url-text">${esc(url)}</div>
+                </div>
+                <button class="btn" style="padding:4px 8px;font-size:11px;" onclick="copyText('${escAttr(url)}','已复制链接')">复制</button>
+              </div>`).join("")}
+          </div>
+
+          <div class="card">
+            <div class="card-title">配置导出 / 导入 / 重置</div>
+            <p class="note" style="margin-bottom:9px;">
+              本地上传的视频存储在当前浏览器的 <b>IndexedDB</b> 中（不会上传到服务器）。部署到 GitHub Pages 给多台手机共用时，请把压缩后的小 <code>.mp4</code> 放进仓库，并在 <code>config.json</code> 的 <code>videoUrl</code> 字段填入相对路径（如 <code>./dog.mp4</code>）。
+            </p>
+            <button class="btn btn-sage btn-block" onclick="exportConfigJson()">导出 config.json</button>
+            <label class="btn btn-block" style="margin-top:6px;cursor:pointer;">
+              导入 config.json
+              <input type="file" accept=".json" style="display:none" onchange="importConfigJson(event)" />
+            </label>
+            <button class="btn btn-block" style="margin-top:6px;color:var(--dy-pink);border-color:#F5C2CC;" onclick="resetAllDefaults()">恢复全部默认设定</button>
+          </div>`;
+      }
+    }
+
+    function setV1Msg(val) {
+      state.v1.msgBadge = val;
+      renderV1();
+      saveState();
+      renderDirector();
+    }
+
+    function addComment(scope) {
+      const list = scope === "v2" ? state.v2.comments : state.v4.comments;
+      list.unshift({
+        id: scope + "c" + Date.now(),
+        user: "新网友",
+        text: "在这里编辑评论内容",
+        likes: 66,
+        time: "刚刚",
+        ip: "四川",
+        liked: false,
+        replies: []
+      });
+      if (scope === "v2") renderV2();
+      else { surgeVisibleComments = null; renderV4(); }
+      saveState();
+      renderDirector();
+    }
+
+    function delComment(scope, i) {
+      const list = scope === "v2" ? state.v2.comments : state.v4.comments;
+      list.splice(i, 1);
+      if (scope === "v2") renderV2();
+      else { surgeVisibleComments = null; renderV4(); }
+      saveState();
+      renderDirector();
+    }
+
+    function moveComment(i, dir) {
+      const list = state.v4.comments;
+      const t = i + dir;
+      if (t < 0 || t >= list.length) return;
+      const [item] = list.splice(i, 1);
+      list.splice(t, 0, item);
+      surgeVisibleComments = null;
+      renderV4();
+      saveState();
+      renderDirector();
+    }
+
+    function exportConfigJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "config.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      phoneToast("已导出 config.json");
+    }
+
+    function importConfigJson(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.v1) {
+            state = mergeDeep(structuredClone(DEFAULT_STATE), parsed);
+            saveState();
+            syncGlobalInputs();
+            renderActiveVersion();
+            renderDirector();
+            phoneToast("config.json 导入成功");
+          }
+        } catch (_) { phoneToast("JSON 格式错误"); }
+      };
+      r.readAsText(f);
+      e.target.value = "";
+    }
+
+    async function resetAllDefaults() {
+      stopSurge();
+      surgeVisibleComments = null;
+      surgeDisplayCount = null;
+      await mediaClearAll();
+      Object.keys(objUrls).forEach((k) => { URL.revokeObjectURL(objUrls[k]); delete objUrls[k]; });
+      Object.keys(mediaMeta).forEach((k) => delete mediaMeta[k]);
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_STATE);
+      syncGlobalInputs();
+      renderActiveVersion();
+      renderDirector();
+      phoneToast("已恢复全部默认");
+    }
+
+    /* =========================================================
+       Clean Mode, Shortcuts & Utilities
+    ========================================================= */
+    function enterCleanMode() {
+      document.body.classList.add("clean-mode");
+      document.getElementById("directorPanel").classList.remove("force-open");
+      fitPhoneToViewport();
+      showCleanToast();
+    }
+
+    function toggleDirectorForce(open) {
+      const panel = document.getElementById("directorPanel");
+      if (open) panel.classList.add("force-open");
+      else panel.classList.remove("force-open");
+    }
+
+    let cleanToastTimer = null;
+    function showCleanToast() {
+      const el = document.getElementById("cleanToast");
+      el.classList.add("show");
+      clearTimeout(cleanToastTimer);
+      cleanToastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    let pToastTimer = null;
+    function phoneToast(msg) {
+      const el = document.getElementById("phoneToast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(pToastTimer);
+      pToastTimer = setTimeout(() => el.classList.remove("show"), 1600);
+    }
+
+    function copyText(text, okMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      phoneToast(okMsg || "已复制");
+    }
+
+    function bindEvents() {
+      window.addEventListener("resize", fitPhoneToViewport);
+
+      // Triple-tap status bar clock to re-open Director Panel from clean mode
+      let taps = 0, tapTimer = null;
+      document.getElementById("stClockTap").addEventListener("click", () => {
+        taps++;
+        clearTimeout(tapTimer);
+        if (taps >= 3) {
+          taps = 0;
+          if (document.body.classList.contains("clean-mode") && window.innerWidth > 860) {
+            document.body.classList.remove("clean-mode");
+            fitPhoneToViewport();
+          } else {
+            toggleDirectorForce(true);
+          }
+        } else {
+          tapTimer = setTimeout(() => { taps = 0; }, 650);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key.toLowerCase() === "f" && !e.ctrlKey && !e.metaKey) {
+          document.body.classList.toggle("clean-mode");
+          fitPhoneToViewport();
+          if (document.body.classList.contains("clean-mode")) showCleanToast();
+        }
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "e") {
+          e.preventDefault();
+          toggleDirectorForce(true);
+        }
+        if (currentVersion === "v3") {
+          if (e.key === "ArrowDown") goV3Slide(1);
+          if (e.key === "ArrowUp") goV3Slide(0);
+        }
+      });
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function escAttr(s) {
+      return esc(s).replace(/"/g, "&quot;");
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
