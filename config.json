@@ -317,7 +317,7 @@
     "hideStatusBar": false,
     "hideCornerBadge": false,
     "muted": true,
-    "videoUrl": "",
+    "videoUrl": "assets/v4_bg.mp4",
     "surgeSpeedMs": 900,
     "comments": [
       {
